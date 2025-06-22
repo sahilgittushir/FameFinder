@@ -1,4 +1,4 @@
-# 🧠 FameFinder
+# FameFinder
 
 FameFinder is a state-of-the-art facial recognition project that classifies celebrities or famous personalities from an uploaded image using deep learning techniques. It combines a robust backend model with an elegant frontend for an intuitive user experience.
 
@@ -16,7 +16,10 @@ FameFinder is a state-of-the-art facial recognition project that classifies cele
 
 ## 🖼️ Project Snapshot
 
-![FameFinder UI](UI_image/UI_FF.png)
+![FameFinder UI 1](UI_Image/UI_FF.png)
+
+![FameFinder UI 2](UI_Image/UI_FFR.png)
+
 
 ---
 
