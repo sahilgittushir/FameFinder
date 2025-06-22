@@ -16,7 +16,7 @@ A sleek, responsive frontend built with **React** and **TailwindCSS** to identif
 
 ## 🖼️ UI Snapshot
 
-<img src="./ui_snapshot.jpg" alt="FameFinder UI" width="700"/>
+<img src="./UI_FF.png" alt="FameFinder UI" width="700"/>
 
 ---
 
