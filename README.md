@@ -83,6 +83,10 @@ Navigate to: [http://localhost:3000](http://localhost:3000)
 
 ---
 
+![FameFinder UI 1](UI_Image/UI_FF1.png)
+
+![FameFinder UI 2](UI_Image/UI_FF2.png)
+
 ## 📚 Future Improvements
 
 - ✅ Add support for mobile responsiveness
