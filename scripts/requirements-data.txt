@@ -1,0 +1,4 @@
+# Only for downloading photos on your own machine (scripts/download_images.py)
+icrawler==0.6.10
+ddgs
+requests

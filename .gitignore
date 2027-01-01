@@ -6,3 +6,5 @@ temp.jpg
 .pytest_cache/
 artifacts/facenet_int8.onnx
 dist/
+data/
+.venv/

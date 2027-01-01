@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FameFinder: see what a face-recognition model sees</title>
-  <meta name="description" content="Upload a photo and watch FaceNet turn a face into a 512-dimensional embedding, then an SVM name it.">
+  <meta name="description" content="Upload a photo and watch FaceNet turn a face into a 512-dimensional embedding, then search a gallery of celebrities, or say the face is not in it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -118,9 +118,16 @@
     .bar.top .name { font-weight: 600; }
     .bar .pct { text-align: right; color: var(--muted); }
     .bar.top .pct { color: var(--text); }
+    .bar .track { position: relative; }
+    .bar .tline { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); opacity: .7; }
+    .bar.miss.top .fill { background: #8a90c0; }
+    .threshold-key { margin-top: 12px; font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .threshold-key .tick { width: 2px; height: 14px; background: var(--text); opacity: .7; display: inline-block; }
+    .verdict.miss { color: #f5d98f; }
+    .people-search { width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+      background: var(--panel); color: var(--text); font: 400 .95rem "IBM Plex Sans", system-ui, sans-serif; margin: 4px 0 12px; }
+    .people { max-height: 280px; overflow-y: auto; padding-right: 4px; }
     .verdict { margin: 0 0 14px; font-size: 1.35rem; font-weight: 600; min-height: 1.5em; }
-    .note { margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(242,193,78,.12); color: #f5d98f; font-size: .92rem; display: none; }
-    .note.show { display: block; }
 
     /* About */
     .bench > *, .about > * { min-width: 0; }
@@ -166,8 +173,9 @@
 
     <section class="hero">
       <h1>See what a face-recognition model sees.</h1>
-      <p class="lede">Drop in a photo. FaceNet compresses the face into 512 numbers, and a support vector machine decides
-        which of 10 people those numbers sit closest to. Every value below comes from the live model.</p>
+      <p class="lede">Drop in a photo. FaceNet compresses the face into 512 numbers, then FameFinder searches
+        {{ '{:,}'.format(n_people) }} celebrities for the closest match, and says so honestly when there isn't one.
+        Every value below comes from the live model.</p>
     </section>
 
     <main class="bench">
@@ -189,14 +197,14 @@
           <div class="step">1</div>
           <h2>Find the face <span class="ms" id="t1"></span></h2>
           <div class="body">
-            <p class="explain">An OpenCV Haar cascade finds the largest face, adds a 30% margin and crops it to 128 × 128,
-              the same way the training images were prepared.</p>
+            <p class="explain">YuNet, a compact CNN face detector, finds the face and five landmarks. The face is rotated so
+              the eyes are level and cropped exactly the way every reference photo in the gallery was.</p>
             <div class="detect-row">
               <div class="crop" id="crop"><img id="cropImg" alt="Detected face crop"></div>
               <dl class="facts">
-                <dt>Detector</dt><dd>Haar cascade</dd>
-                <dt>Crop</dt><dd>128 × 128, resized to 160</dd>
-                <dt>Normalization</dt><dd>(x − 127.5) / 128</dd>
+                <dt>Detector</dt><dd>YuNet (OpenCV)</dd>
+                <dt>Alignment</dt><dd>eyes levelled, 160 × 160</dd>
+                <dt>Faces in photo</dt><dd id="nfaces">–</dd>
               </dl>
             </div>
           </div>
@@ -220,14 +228,14 @@
 
         <section class="stage" id="s3">
           <div class="step">3</div>
-          <h2>Name the closest person <span class="ms" id="t3"></span></h2>
+          <h2>Search {{ '{:,}'.format(n_people) }} celebrities <span class="ms" id="t3"></span></h2>
           <div class="body">
-            <p class="explain">An RBF support vector machine, trained on 414 embeddings, scores all 10 people. Platt scaling
-              turns the scores into probabilities.</p>
+            <p class="explain">The embedding is compared with {{ '{:,}'.format(metrics.reference_photos) }} reference faces by
+              cosine similarity. A match only counts if it clears the threshold of {{ '%.3f' % threshold }}, chosen on
+              people the model has never seen.</p>
             <p class="verdict" id="verdict"></p>
             <div class="bars" id="bars"></div>
-            <div class="note" id="note">Low confidence. The model only knows the 10 people listed below and always picks one of
-              them, so this face is probably someone else.</div>
+            <div class="threshold-key" id="tkey" hidden><span class="tick"></span> similarity needed to count as a match</div>
           </div>
         </section>
       </div>
@@ -237,27 +245,30 @@
       <div>
         <h2>The model</h2>
         <table class="card">
-          <tr><td>Training faces</td><td>{{ metrics.n_images }} crops, {{ metrics.n_classes }} people</td></tr>
-          <tr><td>Handcrafted baseline (HOG + LBP → SVM)</td><td>47.0% hold-out</td></tr>
-          <tr class="emph"><td>FaceNet embeddings → RBF SVM</td><td>{{ '%.1f' % (metrics.cv5_accuracy_mean * 100) }}% ± {{ '%.1f' % (metrics.cv5_accuracy_std * 100) }} (5-fold CV)</td></tr>
-          <tr><td>Hold-out accuracy</td><td>{{ '%.1f' % (metrics.holdout_accuracy * 100) }}% on {{ metrics.holdout_test_size }} faces</td></tr>
+          <tr><td>People in the gallery</td><td>{{ '{:,}'.format(n_people) }}, {{ '{:,}'.format(metrics.reference_photos) }} reference faces</td></tr>
+          <tr><td>Photos cleaned automatically</td><td>{{ '{:,}'.format(metrics.photos_after_cleaning) }} kept of {{ '{:,}'.format(metrics.photos_downloaded) }} downloaded</td></tr>
+          <tr class="emph"><td>Right person in first place</td><td>{{ '%.1f' % (metrics.closed_set_top1 * 100) }}% (top 5: {{ '%.1f' % (metrics.closed_set_top5 * 100) }}%)</td></tr>
+          <tr><td>Known people recognised at the threshold</td><td>{{ '%.1f' % (metrics.open_set_test.known_correct * 100) }}%</td></tr>
+          <tr><td>Strangers correctly turned away</td><td>{{ '%.1f' % (metrics.open_set_test.strangers_rejected * 100) }}% of {{ metrics.held_out_strangers }} unseen people</td></tr>
           <tr><td>Serving</td><td>Flask + gunicorn, ONNX Runtime, no PyTorch</td></tr>
         </table>
         <h2 style="margin-top:30px">Who it knows</h2>
-        <div class="people" id="people">{% for c in classes %}<span>{{ c }}</span>{% endfor %}</div>
+        <input class="people-search" id="peopleSearch" type="search" placeholder="Search {{ '{:,}'.format(n_people) }} names" aria-label="Search the names in the gallery">
+        <div class="people" id="people">{% for c in people %}<span>{{ c }}</span>{% endfor %}</div>
       </div>
       <div>
         <h2>Use the API</h2>
-        <p>Everything on this page comes from one endpoint. Leave out <code>details=1</code> for just the top three matches.</p>
+        <p>Everything on this page comes from one endpoint. Leave out <code>details=1</code> for just the verdict and top five.</p>
         <pre class="api"><code id="curl">curl -F file=@photo.jpg "{{ request.url_root }}api/predict?details=1"</code></pre>
         <button class="copy" id="copy">Copy command</button>
-        <p style="margin-top:22px">The response includes the top matches, all 10 probabilities, the 512-D embedding, the face crop
-          as base64 JPEG and the time each stage took. Errors come back as <code>400</code> (no readable image),
+        <p style="margin-top:22px">The response says whether the face is in the gallery, lists the five most similar people with
+          their cosine similarity, and with <code>details=1</code> adds the 512-D embedding, the aligned face crop as base64 JPEG
+          and the time each stage took. Errors come back as <code>400</code> (no readable image),
           <code>413</code> (over 8 MB) or <code>422</code> (no face found).</p>
       </div>
     </section>
 
-    <footer>Built by Sahil Tushir. Scraped training images of public figures, used for a non-commercial demo.
+    <footer>Built by Sahil Tushir. The gallery stores face embeddings of public figures computed from web photos; no photos are stored or served.
       <a href="https://github.com/sahilgittushir/FameFinder">Read the code</a>.</footer>
   </div>
 
@@ -330,7 +341,7 @@
     function reset() {
       ["s1", "s2", "s3"].forEach(id => $(id).classList.remove("done", "active"));
       ["t1", "t2", "t3", "verdict", "norm"].forEach(id => $(id).textContent = "");
-      $("crop").classList.remove("show"); $("bars").innerHTML = ""; $("note").classList.remove("show");
+      $("crop").classList.remove("show"); $("bars").innerHTML = ""; $("tkey").hidden = true;
       document.querySelectorAll("#people span").forEach(s => s.classList.remove("hit"));
     }
     const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
@@ -355,6 +366,7 @@
 
       $("s1").classList.add("active");
       $("cropImg").src = "data:image/jpeg;base64," + data.face_jpeg_base64;
+      $("nfaces").textContent = data.faces_in_photo > 1 ? `${data.faces_in_photo} (using the largest)` : "1";
       $("crop").classList.add("show"); $("t1").textContent = `${t.detect} ms`;
       await wait(550); $("s1").classList.replace("active", "done");
 
@@ -364,21 +376,29 @@
       $("probe").textContent = "Hover the grid to read individual dimensions.";
       await wait(1150); $("s2").classList.replace("active", "done");
 
-      $("s3").classList.add("active"); $("t3").textContent = `${t.classify} ms`;
-      const top = data.probabilities[0];
-      $("verdict").textContent = data.low_confidence ? `Best guess: ${top.name}` : top.name;
-      $("bars").innerHTML = data.probabilities.map((p, i) =>
-        `<div class="bar${i === 0 ? " top" : ""}"><span class="name">${p.name}</span>
-           <span class="track"><span class="fill" data-w="${(p.probability * 100).toFixed(1)}"></span></span>
-           <span class="pct">${(p.probability * 100).toFixed(1)}%</span></div>`).join("");
+      $("s3").classList.add("active"); $("t3").textContent = `${t.search} ms`;
+      const top = data.matches[0], thr = data.threshold;
+      $("verdict").textContent = data.in_gallery ? top.name : data.message;
+      $("verdict").classList.toggle("miss", !data.in_gallery);
+      $("bars").innerHTML = data.matches.map((m, i) => {
+        const w = Math.max(0, m.similarity) * 100;
+        return `<div class="bar${i === 0 ? " top" : ""}${data.in_gallery ? "" : " miss"}"><span class="name">${m.name}</span>
+           <span class="track"><span class="fill" data-w="${w.toFixed(1)}"></span><span class="tline" style="left:${(thr * 100).toFixed(1)}%"></span></span>
+           <span class="pct">${m.similarity.toFixed(3)}</span></div>`;
+      }).join("");
+      $("tkey").hidden = false;
       requestAnimationFrame(() => requestAnimationFrame(() =>
         document.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%")));
-      $("note").classList.toggle("show", data.low_confidence);
-      document.querySelectorAll("#people span").forEach(s => s.classList.toggle("hit", s.textContent === top.name));
+      document.querySelectorAll("#people span").forEach(s => s.classList.toggle("hit", data.in_gallery && s.textContent === top.name));
       await wait(900); $("s3").classList.replace("active", "done");
 
       go.disabled = false;
-      say(`Done in ${(t.detect + t.embed + t.classify).toFixed(0)} ms of model time.`);
+      say(`Done in ${(t.detect + t.embed + t.search).toFixed(0)} ms of model time.`);
+    });
+
+    $("peopleSearch").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#people span").forEach(s => s.hidden = q && !s.textContent.toLowerCase().includes(q));
     });
 
     $("copy").addEventListener("click", async () => {

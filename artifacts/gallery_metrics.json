@@ -1,0 +1,223 @@
+{
+  "people_in_gallery": 7,
+  "held_out_strangers": 3,
+  "people_after_cleaning": 10,
+  "people_in_list": 10,
+  "photos_downloaded": 705,
+  "photos_after_cleaning": 400,
+  "reference_photos": 280,
+  "probe_photos": 56,
+  "stranger_photos": 120,
+  "closed_set_top1": 1.0,
+  "closed_set_top5": 1.0,
+  "threshold": 0.595,
+  "open_set_test": {
+    "known_correct": 1.0,
+    "known_wrong_person": 0.0,
+    "known_rejected": 0.0,
+    "strangers_rejected": 1.0,
+    "strangers_accepted": 0.0
+  },
+  "threshold_curve": [
+    {
+      "threshold": 0.3,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.125,
+      "strangers_accepted": 0.875
+    },
+    {
+      "threshold": 0.32,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.3,
+      "strangers_accepted": 0.7
+    },
+    {
+      "threshold": 0.34,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.525,
+      "strangers_accepted": 0.475
+    },
+    {
+      "threshold": 0.36,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.6,
+      "strangers_accepted": 0.4
+    },
+    {
+      "threshold": 0.38,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.775,
+      "strangers_accepted": 0.225
+    },
+    {
+      "threshold": 0.4,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.925,
+      "strangers_accepted": 0.075
+    },
+    {
+      "threshold": 0.42,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.925,
+      "strangers_accepted": 0.075
+    },
+    {
+      "threshold": 0.44,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.95,
+      "strangers_accepted": 0.05
+    },
+    {
+      "threshold": 0.46,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.975,
+      "strangers_accepted": 0.025
+    },
+    {
+      "threshold": 0.48,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 0.975,
+      "strangers_accepted": 0.025
+    },
+    {
+      "threshold": 0.5,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.52,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.54,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.56,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.58,
+      "known_correct": 1.0,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "known_correct": 0.9643,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0357,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.62,
+      "known_correct": 0.9286,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0714,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.64,
+      "known_correct": 0.9286,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0714,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.66,
+      "known_correct": 0.9286,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0714,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.68,
+      "known_correct": 0.9286,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.0714,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "known_correct": 0.8929,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.1071,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.72,
+      "known_correct": 0.8571,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.1429,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.74,
+      "known_correct": 0.8214,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.1786,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.76,
+      "known_correct": 0.8214,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.1786,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    },
+    {
+      "threshold": 0.78,
+      "known_correct": 0.7143,
+      "known_wrong_person": 0.0,
+      "known_rejected": 0.2857,
+      "strangers_rejected": 1.0,
+      "strangers_accepted": 0.0
+    }
+  ]
+}

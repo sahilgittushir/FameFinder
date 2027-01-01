@@ -1,76 +1,98 @@
-"""Serving-time model: FaceNet (exported to ONNX, run with ONNX Runtime) + SVM classifier.
+"""Serving-time model: YuNet detection -> FaceNet (ONNX) embedding -> gallery search.
 
-PyTorch is only needed for training and export (train.py, export_onnx.py); serving
-depends on onnxruntime, which keeps the container small enough for a 512 MB free tier.
+The gallery holds L2-normalized FaceNet embeddings of reference photos for each known
+person. A new face is scored against every person (best cosine similarity over that person's
+references). If even the best score is below the threshold chosen on held-out data, the face
+is reported as not in the gallery, instead of being forced onto the nearest celebrity.
 """
+import json
 import os
 import time
 from dataclasses import dataclass
-from typing import List
+from typing import List, Optional
 
-import joblib
 import numpy as np
 
-from .preprocessing import to_facenet_tensor_array
+from .preprocessing import FaceDetector, align_crop, to_facenet_array
 
 ARTIFACT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "artifacts")
-MODEL_PATH = os.path.join(ARTIFACT_DIR, "famefinder_svm.joblib")
 ONNX_PATH = os.path.join(ARTIFACT_DIR, "facenet.onnx")
-
-# Below this top-1 probability we tell the user the face may not be one of the known people.
-LOW_CONFIDENCE = 0.40
+GALLERY_PATH = os.environ.get("FAMEFINDER_GALLERY", os.path.join(ARTIFACT_DIR, "gallery.npz"))
 
 
 @dataclass
 class Match:
     name: str
-    probability: float
+    similarity: float
 
 
-class OnnxEmbedder:
-    def __init__(self, path: str = ONNX_PATH):
+class Embedder:
+    """FaceNet InceptionResnetV1 (VGGFace2 weights) exported to ONNX; returns L2-normalized 512-D vectors."""
+
+    def __init__(self, path: str = ONNX_PATH, threads: Optional[int] = None):
         import onnxruntime as ort
 
         opts = ort.SessionOptions()
-        opts.intra_op_num_threads = int(os.environ.get("ORT_THREADS", "2"))
+        opts.intra_op_num_threads = threads or int(os.environ.get("ORT_THREADS", "2"))
         # Memory-lean settings for small instances (~110 MB less RSS, same latency).
         opts.enable_cpu_mem_arena = False
         opts.enable_mem_pattern = False
         opts.add_session_config_entry("session.disable_prepacking", "1")
         self.sess = ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
 
-    def __call__(self, faces_bgr: List[np.ndarray]) -> np.ndarray:
-        batch = np.stack([to_facenet_tensor_array(f) for f in faces_bgr]).astype(np.float32)
-        return self.sess.run(None, {"input": batch})[0]
+    def __call__(self, faces_bgr: List[np.ndarray], batch: int = 32) -> np.ndarray:
+        out = []
+        for i in range(0, len(faces_bgr), batch):
+            x = np.stack([to_facenet_array(f) for f in faces_bgr[i:i + batch]]).astype(np.float32)
+            out.append(self.sess.run(None, {"input": x})[0])
+        e = np.concatenate(out)
+        return e / np.linalg.norm(e, axis=1, keepdims=True)
+
+
+class Gallery:
+    def __init__(self, path: str = GALLERY_PATH):
+        z = np.load(path, allow_pickle=False)
+        self.names = [str(n) for n in z["names"]]
+        self.refs = z["refs"].astype(np.float32)        # (n_refs, 512), L2-normalized
+        self.owner = z["owner"].astype(np.int64)        # (n_refs,) index into names
+        self.threshold = float(z["threshold"])
+        self.metrics = json.loads(str(z["metrics"]))
+
+    def search(self, emb: np.ndarray, top_k: int = 5) -> List[Match]:
+        sims = self.refs @ emb                           # cosine similarity to every reference
+        best = np.full(len(self.names), -1.0, dtype=np.float32)
+        np.maximum.at(best, self.owner, sims)            # best reference per person
+        order = np.argsort(best)[::-1][:top_k]
+        return [Match(self.names[i], float(best[i])) for i in order]
 
 
 class FameFinder:
-    def __init__(self, model_path: str = MODEL_PATH, onnx_path: str = ONNX_PATH):
-        bundle = joblib.load(model_path)
-        self.clf = bundle["classifier"]
-        self.classes = list(bundle["classes"])
-        self.metrics = bundle.get("metrics", {})
-        self.embedder = OnnxEmbedder(onnx_path)
+    def __init__(self, gallery_path: str = GALLERY_PATH, onnx_path: str = ONNX_PATH):
+        self.detector = FaceDetector()
+        self.embedder = Embedder(onnx_path)
+        self.gallery = Gallery(gallery_path)
 
-    def predict(self, face_bgr: np.ndarray, top_k: int = 3) -> List[Match]:
-        return self.predict_detailed(face_bgr, top_k)["matches"]
+    @property
+    def threshold(self) -> float:
+        return self.gallery.threshold
 
-    def predict_detailed(self, face_bgr: np.ndarray, top_k: int = 3) -> dict:
-        """Top-k matches plus the raw 512-D embedding, all class probabilities and stage timings."""
+    def identify(self, img_bgr: np.ndarray, top_k: int = 5) -> Optional[dict]:
+        """None if no face; otherwise the crop, embedding, top-k matches, verdict and timings."""
         t0 = time.perf_counter()
-        emb = self.embedder([face_bgr])
+        faces = self.detector.detect(img_bgr)
+        if not faces:
+            return None
+        crop = align_crop(img_bgr, faces[0])
         t1 = time.perf_counter()
-        probs = self.clf.predict_proba(emb)[0]
+        emb = self.embedder([crop])[0]
         t2 = time.perf_counter()
-        order = np.argsort(probs)[::-1]
+        matches = self.gallery.search(emb, top_k)
+        t3 = time.perf_counter()
         return {
-            "matches": [Match(pretty(self.classes[i]), float(probs[i])) for i in order[:top_k]],
-            "all": [Match(pretty(self.classes[i]), float(probs[i])) for i in order],
-            "embedding": emb[0],
-            "embed_ms": (t1 - t0) * 1000,
-            "classify_ms": (t2 - t1) * 1000,
+            "face": crop,
+            "n_faces": len(faces),
+            "embedding": emb,
+            "matches": matches,
+            "in_gallery": matches[0].similarity >= self.threshold,
+            "timings_ms": {"detect": (t1 - t0) * 1000, "embed": (t2 - t1) * 1000, "search": (t3 - t2) * 1000},
         }
-
-
-def pretty(label: str) -> str:
-    return " ".join(w.upper() if len(w) <= 2 else w.capitalize() for w in label.split("_"))

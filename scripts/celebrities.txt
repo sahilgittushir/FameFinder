@@ -1,0 +1,1464 @@
+# FameFinder celebrity list: well-known adults from around the world, one per line.
+# "Name | search hint" adds words to the image search where a name is ambiguous.
+# Lines starting with # are section headers. Duplicates are removed by the pipeline.
+
+# Indian film (Hindi)
+Shah Rukh Khan
+Salman Khan
+Aamir Khan
+Amitabh Bachchan
+Akshay Kumar
+Hrithik Roshan
+Ranbir Kapoor
+Ranveer Singh
+Deepika Padukone
+Priyanka Chopra
+Alia Bhatt
+Katrina Kaif
+Kareena Kapoor
+Aishwarya Rai
+Anushka Sharma
+Shahid Kapoor
+Varun Dhawan
+Ajay Devgn
+Saif Ali Khan
+Vicky Kaushal
+Kartik Aaryan
+Ayushmann Khurrana
+Rajkummar Rao
+Nawazuddin Siddiqui
+Pankaj Tripathi
+Shraddha Kapoor
+Kriti Sanon
+Kiara Advani
+Janhvi Kapoor
+Sara Ali Khan
+Taapsee Pannu
+Vidya Balan
+Madhuri Dixit
+Kajol
+Rani Mukerji
+Sonam Kapoor
+Bhumi Pednekar
+Tiger Shroff
+Sidharth Malhotra
+Sunny Deol
+Dharmendra
+Anil Kapoor
+Sanjay Dutt
+Jackie Shroff
+Manoj Bajpayee
+Irrfan Khan
+Naseeruddin Shah
+Anupam Kher
+Boman Irani
+Arshad Warsi
+Sunil Shetty
+Govinda | actor
+John Abraham
+Abhishek Bachchan
+Farhan Akhtar
+Karan Johar
+Rohit Shetty
+Sanjay Leela Bhansali
+Kangana Ranaut
+Shilpa Shetty
+Sushmita Sen
+Juhi Chawla
+Preity Zinta
+Tabu | actress
+Nora Fatehi
+Disha Patani
+Jacqueline Fernandez
+Tamannaah Bhatia
+Rashmika Mandanna
+Samantha Ruth Prabhu
+Nayanthara
+Prabhas
+Allu Arjun
+Mahesh Babu
+Jr NTR
+Ram Charan
+Vijay | Tamil actor
+Rajinikanth
+Kamal Haasan
+Dhanush
+Suriya
+Vijay Sethupathi
+Yash | KGF actor
+Mohanlal
+Mammootty
+Dulquer Salmaan
+Fahadh Faasil
+Chiranjeevi
+Keerthy Suresh
+Sai Pallavi
+Trisha Krishnan
+Anushka Shetty
+Pooja Hegde
+Shruti Haasan
+A. R. Rahman
+Arijit Singh
+Shreya Ghoshal
+Sonu Nigam
+Neha Kakkar
+Badshah | rapper
+Honey Singh
+Diljit Dosanjh
+Guru Randhawa
+Lata Mangeshkar
+Asha Bhosle
+Kishore Kumar
+Zakir Hussain
+Kapil Sharma
+Bhuvan Bam
+Carry Minati
+Ranveer Allahbadia
+Sandeep Maheshwari
+Sadhguru
+Sri Sri Ravi Shankar
+Baba Ramdev
+
+# Indian sport
+Virat Kohli
+MS Dhoni
+Sachin Tendulkar
+Rohit Sharma
+Jasprit Bumrah
+Hardik Pandya
+Ravindra Jadeja
+KL Rahul
+Shubman Gill
+Rishabh Pant
+Suryakumar Yadav
+Shikhar Dhawan
+Yuvraj Singh
+Virender Sehwag
+Sourav Ganguly
+Rahul Dravid
+Anil Kumble
+Kapil Dev
+Sunil Gavaskar
+Harbhajan Singh
+Zaheer Khan
+Gautam Gambhir
+Mohammed Shami
+Ravichandran Ashwin
+Smriti Mandhana
+Mithali Raj
+Harmanpreet Kaur
+Neeraj Chopra
+PV Sindhu
+Saina Nehwal
+Mary Kom
+Sania Mirza
+Abhinav Bindra
+Sunil Chhetri
+Milkha Singh
+Vishwanathan Anand
+Gukesh Dommaraju
+Vinesh Phogat
+Bajrang Punia
+Mirabai Chanu
+Leander Paes
+Mahesh Bhupathi
+Dipa Karmakar
+Ishan Kishan
+Shreyas Iyer
+Yashasvi Jaiswal
+Sanju Samson
+
+# Indian public life and business
+Narendra Modi
+Rahul Gandhi
+Amit Shah
+Arvind Kejriwal
+Yogi Adityanath
+Mamata Banerjee
+Droupadi Murmu
+Nirmala Sitharaman
+S. Jaishankar
+Rajnath Singh
+Nitin Gadkari
+Shashi Tharoor
+Priyanka Gandhi
+Sonia Gandhi
+Manmohan Singh
+A. P. J. Abdul Kalam
+Ratan Tata
+Mukesh Ambani
+Nita Ambani
+Gautam Adani
+Anand Mahindra
+Azim Premji
+Narayana Murthy
+Sudha Murty
+Kiran Mazumdar-Shaw
+Nandan Nilekani
+Kunal Shah
+Ritesh Agarwal
+Byju Raveendran
+Falguni Nayar
+Vijay Shekhar Sharma
+Nikhil Kamath
+Raghuram Rajan
+Kailash Satyarthi
+Malala Yousafzai
+Arundhati Roy
+Chetan Bhagat
+Ruskin Bond
+Amartya Sen
+
+# Hollywood actors
+Tom Cruise
+Leonardo DiCaprio
+Brad Pitt
+Johnny Depp
+Robert Downey Jr.
+Chris Hemsworth
+Chris Evans
+Chris Pratt
+Scarlett Johansson
+Dwayne Johnson
+Will Smith
+Denzel Washington
+Tom Hanks
+Morgan Freeman
+Keanu Reeves
+Matt Damon
+Ben Affleck
+George Clooney
+Christian Bale
+Hugh Jackman
+Ryan Reynolds
+Ryan Gosling
+Jake Gyllenhaal
+Joaquin Phoenix
+Samuel L. Jackson
+Al Pacino
+Robert De Niro
+Harrison Ford
+Arnold Schwarzenegger
+Sylvester Stallone
+Jason Statham
+Vin Diesel
+Mark Wahlberg
+Bradley Cooper
+Matthew McConaughey
+Cillian Murphy
+Tom Hardy
+Timothée Chalamet
+Zendaya
+Tom Holland
+Andrew Garfield
+Benedict Cumberbatch
+Daniel Radcliffe
+Emma Watson
+Rupert Grint
+Margot Robbie
+Jennifer Lawrence
+Anne Hathaway
+Natalie Portman
+Angelina Jolie
+Jennifer Aniston
+Julia Roberts
+Sandra Bullock
+Meryl Streep
+Nicole Kidman
+Cate Blanchett
+Charlize Theron
+Emma Stone
+Gal Gadot
+Zoe Saldaña
+Florence Pugh
+Sydney Sweeney
+Jenna Ortega
+Anya Taylor-Joy
+Keira Knightley
+Kate Winslet
+Halle Berry
+Viola Davis
+Lupita Nyong'o
+Octavia Spencer
+Salma Hayek
+Penélope Cruz
+Sofía Vergara
+Eva Mendes
+Jessica Alba
+Megan Fox
+Mila Kunis
+Ashton Kutcher
+Amy Adams
+Reese Witherspoon
+Jessica Chastain
+Saoirse Ronan
+Elizabeth Olsen
+Brie Larson
+Karen Gillan
+Dakota Johnson
+Kristen Stewart
+Robert Pattinson
+Henry Cavill
+Jason Momoa
+Idris Elba
+Michael B. Jordan
+Chadwick Boseman
+Daniel Kaluuya
+John Boyega
+Oscar Isaac
+Pedro Pascal
+Adam Driver
+Mark Ruffalo
+Jeremy Renner
+Paul Rudd
+Tom Hiddleston
+Chris Pine
+Zac Efron
+Channing Tatum
+Jared Leto
+Eddie Redmayne
+Colin Firth
+Hugh Grant
+Daniel Craig
+Pierce Brosnan
+Sean Connery
+Anthony Hopkins
+Ian McKellen
+Patrick Stewart
+Gary Oldman
+Michael Caine
+Liam Neeson
+Russell Crowe
+Mel Gibson
+Kevin Costner
+Bruce Willis
+Nicolas Cage
+John Travolta
+Jim Carrey
+Adam Sandler
+Ben Stiller
+Owen Wilson
+Will Ferrell
+Steve Carell
+Jack Black
+Kevin Hart
+Eddie Murphy
+Jamie Foxx
+Jonah Hill
+Seth Rogen
+Jason Bateman
+Bryan Cranston
+Aaron Paul
+Jon Hamm
+Kit Harington
+Emilia Clarke
+Peter Dinklage
+Sophie Turner
+Maisie Williams
+Nikolaj Coster-Waldau
+Lena Headey
+Millie Bobby Brown
+Finn Wolfhard
+David Harbour
+Winona Ryder
+Jenna Coleman
+Rami Malek
+Mahershala Ali
+Sterling K. Brown
+Regé-Jean Page
+Dev Patel
+Kunal Nayyar
+Mindy Kaling
+Aziz Ansari
+Kumail Nanjiani
+Riz Ahmed
+Naomi Scott
+Simu Liu
+Awkwafina
+Michelle Yeoh
+Ke Huy Quan
+Jackie Chan
+Jet Li
+Chow Yun-fat
+Donnie Yen
+Tony Leung Chiu-wai
+Gong Li
+Zhang Ziyi
+Fan Bingbing
+Liu Yifei
+Andy Lau
+Stephen Chow
+Lucy Liu
+Sandra Oh
+John Cho
+Steven Yeun
+Ken Watanabe
+Hiroyuki Sanada
+Jodie Comer
+Phoebe Waller-Bridge
+Olivia Colman
+Helen Mirren
+Judi Dench
+Maggie Smith
+Emma Thompson
+Kate Beckinsale
+Rosamund Pike
+Carey Mulligan
+Lily James
+Felicity Jones
+Daisy Ridley
+Emily Blunt
+John Krasinski
+Jennifer Garner
+Jennifer Connelly
+Rachel McAdams
+Rachel Weisz
+Rachel Zegler
+Hailee Steinfeld
+Chloë Grace Moretz
+Elle Fanning
+Dakota Fanning
+Drew Barrymore
+Cameron Diaz
+Gwyneth Paltrow
+Uma Thurman
+Sharon Stone
+Demi Moore
+Michelle Pfeiffer
+Jamie Lee Curtis
+Sigourney Weaver
+Whoopi Goldberg
+Oprah Winfrey
+Ellen DeGeneres
+Jimmy Fallon
+Jimmy Kimmel
+Stephen Colbert
+Conan O'Brien
+James Corden
+Trevor Noah
+John Oliver
+David Letterman
+Graham Norton
+Gordon Ramsay
+Jamie Oliver
+Bear Grylls
+David Attenborough
+Steven Spielberg
+Christopher Nolan
+Quentin Tarantino
+Martin Scorsese
+James Cameron
+Ridley Scott
+Denis Villeneuve
+Greta Gerwig
+Jordan Peele
+Bong Joon-ho
+Guillermo del Toro
+Alfonso Cuarón
+Alejandro González Iñárritu
+Taika Waititi
+Peter Jackson
+Tim Burton
+Wes Anderson
+George Lucas
+Francis Ford Coppola
+Clint Eastwood
+Woody Allen
+Kevin Feige
+Zack Snyder
+
+# Music (global)
+Taylor Swift
+Beyoncé
+Rihanna
+Lady Gaga
+Ariana Grande
+Billie Eilish
+Dua Lipa
+Adele
+Ed Sheeran
+Justin Bieber
+Selena Gomez
+Miley Cyrus
+Katy Perry
+Shakira
+Jennifer Lopez
+Britney Spears
+Christina Aguilera
+Madonna
+Celine Dion
+Mariah Carey
+Whitney Houston
+Alicia Keys
+Nicki Minaj
+Cardi B
+Doja Cat
+SZA
+Olivia Rodrigo
+Sabrina Carpenter
+Lana Del Rey
+Lorde
+Sia | singer
+Halsey | singer
+Camila Cabello
+Demi Lovato
+Charli XCX
+Harry Styles
+Zayn Malik
+Niall Horan
+Louis Tomlinson
+Shawn Mendes
+Bruno Mars
+The Weeknd
+Drake | rapper
+Kanye West
+Jay-Z
+Eminem
+Kendrick Lamar
+Travis Scott
+Post Malone
+Snoop Dogg
+50 Cent
+Lil Wayne
+Pharrell Williams
+Chris Brown
+Usher | singer
+Justin Timberlake
+John Legend
+Michael Jackson
+Elvis Presley
+Freddie Mercury
+David Bowie
+Prince | musician
+Elton John
+Paul McCartney
+Mick Jagger
+Bono
+Bruce Springsteen
+Bob Dylan
+Stevie Wonder
+Sting | musician
+Phil Collins
+Ozzy Osbourne
+Axl Rose
+Kurt Cobain
+Dave Grohl
+Chris Martin
+Thom Yorke
+Billie Joe Armstrong
+Adam Levine
+Jon Bon Jovi
+Steven Tyler
+Lionel Richie
+Cher
+Dolly Parton
+Shania Twain
+Carrie Underwood
+Kelly Clarkson
+Pink | singer
+Gwen Stefani
+Avril Lavigne
+Norah Jones
+Amy Winehouse
+Sam Smith
+Lewis Capaldi
+Calvin Harris
+David Guetta
+Avicii
+Martin Garrix
+Marshmello
+Diplo
+Skrillex
+Tiësto
+Alan Walker
+Armin van Buuren
+Bad Bunny
+J Balvin
+Daddy Yankee
+Maluma
+Ozuna
+Karol G
+Rosalía
+Anitta
+Becky G
+Enrique Iglesias
+Ricky Martin
+Marc Anthony
+Luis Fonsi
+Pitbull | rapper
+Carlos Santana
+Andrea Bocelli
+Luciano Pavarotti
+Burna Boy
+Wizkid
+Davido
+Tems | singer
+Rema | singer
+Tiwa Savage
+Black Coffee | DJ
+Angélique Kidjo
+Youssou N'Dour
+Nancy Ajram
+Amr Diab
+Haifa Wehbe
+Tarkan | singer
+Stromae
+Aya Nakamura
+Damiano David
+Laura Pausini
+Eros Ramazzotti
+Helene Fischer
+Till Lindemann
+Agnetha Fältskog
+Björk
+Enya
+Sinéad O'Connor
+Hozier
+Dermot Kennedy
+Tom Jones
+Rod Stewart
+Robbie Williams
+Victoria Beckham
+Geri Halliwell
+Cheryl Cole
+Rita Ora
+Jessie J
+Ellie Goulding
+Anne-Marie | singer
+Stormzy
+Dave | rapper
+Central Cee
+Skepta
+Little Simz
+Alex Turner | Arctic Monkeys singer
+Noel Gallagher
+Liam Gallagher
+Jimmy Page
+Eric Clapton
+Keith Richards
+Ringo Starr
+John Lennon
+Yoko Ono
+Bob Marley
+Ziggy Marley
+Sean Paul
+Shaggy | singer
+
+# Korea, Japan, China, Southeast Asia
+RM | BTS
+Jin | BTS
+Suga | BTS
+J-Hope
+Jimin | BTS
+Kim Taehyung | BTS V
+Jungkook
+Jennie Kim
+Lisa | Blackpink
+Rosé | Blackpink
+Jisoo
+IU | singer
+G-Dragon
+Taeyang
+Psy | singer
+BoA
+Cha Eun-woo
+Park Seo-joon
+Lee Min-ho
+Song Joong-ki
+Song Hye-kyo
+Hyun Bin
+Son Ye-jin
+Gong Yoo
+Lee Jung-jae
+Park Bo-gum
+Kim Soo-hyun
+Jun Ji-hyun
+Bae Suzy
+Park Shin-hye
+Kim Go-eun
+Ma Dong-seok
+Lee Byung-hun
+Jung Ho-yeon
+Park Hae-soo
+Han So-hee
+Kim Ji-won
+Lee Jong-suk
+Ji Chang-wook
+Yoo Jae-suk
+Son Heung-min
+Kim Yuna
+Faker | esports player
+Park Ji-sung
+Ryu Hyun-jin
+Shohei Ohtani
+Naomi Osaka
+Kei Nishikori
+Yuzuru Hanyu
+Ichiro Suzuki
+Kaoru Mitoma
+Takefusa Kubo
+Hayao Miyazaki
+Hideo Kojima
+Takeshi Kitano
+Kiko Mizuhara
+Kento Yamazaki
+Haruma Miura
+Satomi Ishihara
+Yui Aragaki
+Masami Nagasawa
+Utada Hikaru
+Kyary Pamyu Pamyu
+Marie Kondo
+Yoshiki | musician
+Jay Chou
+Faye Wong
+Jackson Wang
+Lay Zhang
+Kris Wu
+Wang Yibo
+Xiao Zhan
+Yang Mi
+Dilraba Dilmurat
+Angelababy
+Zhao Liying
+Eason Chan
+Jacky Cheung
+Leslie Cheung
+Bruce Lee
+Yao Ming
+Li Na | tennis
+Zhang Yimou
+Jack Ma
+Pony Ma
+Lei Jun
+Ren Zhengfei
+Eileen Gu
+Ding Liren
+Lang Lang
+Manny Pacquiao
+Catriona Gray
+Pia Wurtzbach
+Liza Soberano
+Anne Curtis
+Nadine Lustre
+Kathryn Bernardo
+Daniel Padilla
+Dian Sastrowardoyo
+Joe Taslim
+Iko Uwais
+Agnez Mo
+Nicholas Saputra
+Mario Maurer
+Tony Jaa
+Baifern Pimchanok
+Son Tung M-TP
+Ngo Thanh Van
+Siti Nurhaliza
+Yuna | Malaysian singer
+Lee Chong Wei
+Fazura
+Joseph Schooling
+Lee Hsien Loong
+Lawrence Wong | Singapore
+
+# Football
+Lionel Messi
+Cristiano Ronaldo
+Neymar
+Kylian Mbappé
+Erling Haaland
+Mohamed Salah
+Kevin De Bruyne
+Harry Kane
+Jude Bellingham
+Vinícius Júnior
+Robert Lewandowski
+Luka Modrić
+Karim Benzema
+Antoine Griezmann
+Virgil van Dijk
+Sadio Mané
+Riyad Mahrez
+Achraf Hakimi
+Bukayo Saka
+Phil Foden
+Marcus Rashford
+Bruno Fernandes
+Bernardo Silva
+Rúben Dias
+João Félix
+Rafael Leão
+Pedri
+Gavi | footballer
+Lamine Yamal
+Rodri | footballer
+Sergio Ramos
+Gerard Piqué
+Andrés Iniesta
+Xavi Hernández
+Sergio Busquets
+Iker Casillas
+Fernando Torres
+David Villa
+Thibaut Courtois
+Manuel Neuer
+Thomas Müller
+Toni Kroos
+Joshua Kimmich
+Jamal Musiala
+Florian Wirtz
+Kai Havertz
+İlkay Gündoğan
+Bastian Schweinsteiger
+Philipp Lahm
+Miroslav Klose
+Michael Ballack
+Oliver Kahn
+Zinedine Zidane
+Thierry Henry
+Patrick Vieira
+Paul Pogba
+N'Golo Kanté
+Ousmane Dembélé
+Hugo Lloris
+Olivier Giroud
+Franck Ribéry
+Didier Drogba
+Samuel Eto'o
+Yaya Touré
+George Weah
+Victor Osimhen
+Mohamed Elneny
+Hakim Ziyech
+Sofyan Amrabat
+Yassine Bounou
+Pierre-Emerick Aubameyang
+Wayne Rooney
+David Beckham
+Steven Gerrard
+Frank Lampard
+John Terry
+Rio Ferdinand
+Paul Scholes
+Gary Neville
+Michael Owen
+Alan Shearer
+Gary Lineker
+Jack Grealish
+Declan Rice
+Raheem Sterling
+Jordan Henderson
+Trent Alexander-Arnold
+Cole Palmer
+Mason Mount
+Ronaldinho
+Ronaldo Nazário
+Kaká
+Roberto Carlos
+Rivaldo
+Pelé
+Diego Maradona
+Gabriel Batistuta
+Juan Román Riquelme
+Sergio Agüero
+Ángel Di María
+Lautaro Martínez
+Julián Álvarez
+Emiliano Martínez
+Paulo Dybala
+Luis Suárez
+Edinson Cavani
+Diego Forlán
+Radamel Falcao
+James Rodríguez
+Alexis Sánchez
+Arturo Vidal
+Christian Pulisic
+Landon Donovan
+Alphonso Davies
+Zlatan Ibrahimović
+Andrea Pirlo
+Francesco Totti
+Alessandro Del Piero
+Gianluigi Buffon
+Paolo Maldini
+Fabio Cannavaro
+Giorgio Chiellini
+Roberto Baggio
+Gianluigi Donnarumma
+Federico Chiesa
+Marco Verratti
+Arjen Robben
+Robin van Persie
+Wesley Sneijder
+Frenkie de Jong
+Memphis Depay
+Johan Cruyff
+Eden Hazard
+Romelu Lukaku
+Christian Eriksen
+Martin Ødegaard
+Dejan Kulusevski
+Cristian Romero
+Jan Oblak
+Marc-André ter Stegen
+Alisson Becker
+Ederson Moraes
+Casemiro
+Fabinho
+Rodrygo
+Gabriel Jesus
+Richarlison
+Raphinha
+Marquinhos
+Thiago Silva
+Dani Alves
+Marcelo Vieira
+Pep Guardiola
+José Mourinho
+Jürgen Klopp
+Carlo Ancelotti
+Arsène Wenger
+Alex Ferguson
+Mikel Arteta
+Xabi Alonso
+Diego Simeone
+Luis Enrique
+Hansi Flick
+Julian Nagelsmann
+Thomas Tuchel
+Antonio Conte
+Mauricio Pochettino
+Gareth Southgate
+Didier Deschamps
+Lionel Scaloni
+Megan Rapinoe
+Alex Morgan
+Marta Vieira da Silva
+Sam Kerr
+Alexia Putellas
+Aitana Bonmatí
+Ada Hegerberg
+
+# Basketball, American sports
+LeBron James
+Stephen Curry
+Kevin Durant
+Giannis Antetokounmpo
+Nikola Jokić
+Luka Dončić
+Joel Embiid
+Jayson Tatum
+Kawhi Leonard
+James Harden
+Kyrie Irving
+Damian Lillard
+Russell Westbrook
+Anthony Davis
+Jimmy Butler
+Devin Booker
+Ja Morant
+Zion Williamson
+Victor Wembanyama
+Shai Gilgeous-Alexander
+Anthony Edwards
+Klay Thompson
+Draymond Green
+Chris Paul
+Paul George
+Dwyane Wade
+Carmelo Anthony
+Dwight Howard
+Kobe Bryant
+Michael Jordan
+Magic Johnson
+Larry Bird
+Shaquille O'Neal
+Kareem Abdul-Jabbar
+Tim Duncan
+Dirk Nowitzki
+Kevin Garnett
+Allen Iverson
+Vince Carter
+Charles Barkley
+Dennis Rodman
+Scottie Pippen
+Steve Nash
+Pau Gasol
+Tony Parker
+Manu Ginóbili
+Caitlin Clark
+A'ja Wilson
+Sue Bird
+Candace Parker
+Tom Brady
+Patrick Mahomes
+Travis Kelce
+Aaron Rodgers
+Peyton Manning
+Josh Allen
+Lamar Jackson
+Joe Burrow
+Jalen Hurts
+Odell Beckham Jr.
+J. J. Watt
+Rob Gronkowski
+Derek Jeter
+Aaron Judge
+Mike Trout
+Alex Rodriguez
+Babe Ruth
+Wayne Gretzky
+Sidney Crosby
+Alexander Ovechkin
+Connor McDavid
+Tiger Woods
+Rory McIlroy
+Phil Mickelson
+Scottie Scheffler
+Jordan Spieth
+Brooks Koepka
+
+# Tennis, athletics, combat, motorsport, other sport
+Roger Federer
+Rafael Nadal
+Novak Djokovic
+Andy Murray
+Carlos Alcaraz
+Jannik Sinner
+Daniil Medvedev
+Alexander Zverev
+Stefanos Tsitsipas
+Casper Ruud
+Holger Rune
+Taylor Fritz
+Nick Kyrgios
+Dominic Thiem
+Stan Wawrinka
+Juan Martín del Potro
+Andre Agassi
+Pete Sampras
+Boris Becker
+John McEnroe
+Björn Borg
+Serena Williams
+Venus Williams
+Maria Sharapova
+Iga Świątek
+Aryna Sabalenka
+Coco Gauff
+Elena Rybakina
+Ons Jabeur
+Emma Raducanu
+Simona Halep
+Caroline Wozniacki
+Petra Kvitová
+Garbiñe Muguruza
+Ashleigh Barty
+Steffi Graf
+Martina Navratilova
+Usain Bolt
+Carl Lewis
+Mo Farah
+Eliud Kipchoge
+Faith Kipyegon
+Shelly-Ann Fraser-Pryce
+Allyson Felix
+Sydney McLaughlin-Levrone
+Noah Lyles
+Armand Duplantis
+Jakob Ingebrigtsen
+Florence Griffith Joyner
+Michael Phelps
+Katie Ledecky
+Ian Thorpe
+Simone Biles
+Nadia Comăneci
+Shaun White
+Tony Hawk
+Kelly Slater
+Lindsey Vonn
+Mikaela Shiffrin
+Muhammad Ali
+Mike Tyson
+Floyd Mayweather
+Canelo Álvarez
+Anthony Joshua
+Tyson Fury
+Oleksandr Usyk
+Conor McGregor
+Khabib Nurmagomedov
+Jon Jones
+Israel Adesanya
+Francis Ngannou
+Ronda Rousey
+Georges St-Pierre
+Alex Pereira
+Islam Makhachev
+John Cena
+The Undertaker
+Triple H
+Randy Orton
+Roman Reigns
+Brock Lesnar
+Becky Lynch
+Hulk Hogan
+The Great Khali
+Lewis Hamilton
+Max Verstappen
+Charles Leclerc
+Lando Norris
+Fernando Alonso
+Sebastian Vettel
+Michael Schumacher
+Kimi Räikkönen
+Daniel Ricciardo
+Carlos Sainz Jr.
+George Russell
+Sergio Pérez
+Oscar Piastri
+Ayrton Senna
+Valentino Rossi
+Marc Márquez
+Magnus Carlsen
+Hikaru Nakamura
+Garry Kasparov
+Judit Polgár
+Shane Warne
+Ricky Ponting
+Brian Lara
+Jacques Kallis
+AB de Villiers
+Chris Gayle
+Kumar Sangakkara
+Muttiah Muralitharan
+Mahela Jayawardene
+Wasim Akram
+Shoaib Akhtar
+Babar Azam
+Shahid Afridi
+Imran Khan
+Shaheen Afridi
+Rashid Khan
+Shakib Al Hasan
+Ben Stokes
+Joe Root
+James Anderson
+Stuart Broad
+Steve Smith | cricketer
+David Warner
+Pat Cummins
+Mitchell Starc
+Glenn Maxwell
+Kane Williamson
+Trent Boult
+Brendon McCullum
+Faf du Plessis
+Kagiso Rabada
+Quinton de Kock
+Andre Russell
+Kieron Pollard
+Dwayne Bravo
+
+# World leaders and politics
+Joe Biden
+Donald Trump
+Barack Obama
+Michelle Obama
+Kamala Harris
+Hillary Clinton
+Bill Clinton
+George W. Bush
+Nancy Pelosi
+Bernie Sanders
+Alexandria Ocasio-Cortez
+JD Vance
+Ron DeSantis
+Mike Pence
+Marco Rubio
+Vladimir Putin
+Volodymyr Zelenskyy
+Xi Jinping
+Emmanuel Macron
+Olaf Scholz
+Angela Merkel
+Rishi Sunak
+Keir Starmer
+Boris Johnson
+Theresa May
+Liz Truss
+Justin Trudeau
+Giorgia Meloni
+Pedro Sánchez
+Recep Tayyip Erdoğan
+Benjamin Netanyahu
+Mohammed bin Salman
+Mohamed bin Zayed
+Fumio Kishida
+Shinzo Abe
+Yoon Suk Yeol
+Kim Jong Un
+Moon Jae-in
+Anthony Albanese
+Jacinda Ardern
+Cyril Ramaphosa
+Nelson Mandela
+Luiz Inácio Lula da Silva
+Jair Bolsonaro
+Javier Milei
+Andrés Manuel López Obrador
+Claudia Sheinbaum
+Ursula von der Leyen
+António Guterres
+Pope Francis
+Dalai Lama
+King Charles III
+Queen Elizabeth II
+Prince William
+Catherine, Princess of Wales
+Prince Harry
+Meghan Markle
+Shehbaz Sharif
+Nawaz Sharif
+Sheikh Hasina
+Muhammad Yunus
+Ranil Wickremesinghe
+Ashraf Ghani
+Jose Ramos-Horta
+Prabowo Subianto
+Joko Widodo
+Anwar Ibrahim
+Ferdinand Marcos Jr.
+Rodrigo Duterte
+Abiy Ahmed
+Paul Kagame
+William Ruto
+Bola Tinubu
+Nana Akufo-Addo
+Emmerson Mnangagwa
+Masoud Pezeshkian
+Ali Khamenei
+Abdel Fattah el-Sisi
+King Abdullah II
+Queen Rania
+Emir Tamim bin Hamad
+Viktor Orbán
+Mark Rutte
+Alexander Lukashenko
+Sergey Lavrov
+Alexei Navalny
+Greta Thunberg
+
+# Technology, business, science
+Elon Musk
+Jeff Bezos
+Bill Gates
+Mark Zuckerberg
+Tim Cook
+Sundar Pichai
+Satya Nadella
+Jensen Huang
+Sam Altman
+Larry Page
+Sergey Brin
+Steve Jobs
+Steve Wozniak
+Warren Buffett
+Charlie Munger
+Jack Dorsey
+Evan Spiegel
+Reed Hastings
+Brian Chesky
+Travis Kalanick
+Dara Khosrowshahi
+Susan Wojcicki
+Sheryl Sandberg
+Marissa Mayer
+Ginni Rometty
+Arvind Krishna
+Parag Agrawal
+Shantanu Narayen
+Lisa Su
+Andy Jassy
+Michael Dell
+Larry Ellison
+Marc Benioff
+Peter Thiel
+Reid Hoffman
+Masayoshi Son
+Bernard Arnault
+Amancio Ortega
+Carlos Slim
+Richard Branson
+Demis Hassabis
+Mustafa Suleyman
+Geoffrey Hinton
+Yann LeCun
+Yoshua Bengio
+Andrew Ng
+Fei-Fei Li
+Andrej Karpathy
+Ilya Sutskever
+Dario Amodei
+Lex Fridman
+Stephen Hawking
+Neil deGrasse Tyson
+Brian Cox | physicist
+Michio Kaku
+Jane Goodall
+Richard Dawkins
+Bill Nye
+Carl Sagan
+Albert Einstein
+Tim Berners-Lee
+Linus Torvalds
+Guido van Rossum
+Vitalik Buterin
+Changpeng Zhao
+Sam Bankman-Fried
+Michael Saylor
+Jamie Dimon
+Cathie Wood
+Ray Dalio
+Elizabeth Holmes
+Martha Stewart
+Kim Kardashian
+Kylie Jenner
+Kendall Jenner
+Khloé Kardashian
+Kris Jenner
+Paris Hilton
+Gigi Hadid
+Bella Hadid
+Hailey Bieber
+Cara Delevingne
+Kate Moss
+Naomi Campbell
+Tyra Banks
+Heidi Klum
+Gisele Bündchen
+Adriana Lima
+Miranda Kerr
+Karlie Kloss
+Chrissy Teigen
+Emily Ratajkowski
+
+# Creators and media
+MrBeast
+PewDiePie
+Markiplier
+Jacksepticeye
+Logan Paul
+Jake Paul
+KSI | YouTuber
+Casey Neistat
+Marques Brownlee
+Linus Sebastian
+Lilly Singh
+Emma Chamberlain
+Addison Rae
+Khaby Lame
+Charli D'Amelio
+Dixie D'Amelio
+Bella Poarch
+Zach King
+IShowSpeed
+Kai Cenat
+Tyler Blevins | Ninja streamer
+Pokimane
+xQc
+Joe Rogan
+Andrew Huberman
+Jordan Peterson
+Tony Robbins
+Gary Vaynerchuk
+Simon Sinek
+Tim Ferriss
+Mel Robbins
+Jay Shetty
+Dhruv Rathee
+Technical Guruji
+Ashish Chanchlani
+Prajakta Koli
+Tanmay Bhat
+Samay Raina
+Zakir Khan | comedian
+Harsh Beniwal
+Elvish Yadav
+Ali Abdaal
+Graham Stephan
+Piers Morgan
+Tucker Carlson
+Anderson Cooper
+Christiane Amanpour
+Fareed Zakaria
+Barkha Dutt
+Ravish Kumar
+Arnab Goswami
+J. K. Rowling
+Stephen King
+Dan Brown
+George R. R. Martin
+Neil Gaiman
+Paulo Coelho
+Haruki Murakami
+Salman Rushdie
+Margaret Atwood
+Chimamanda Ngozi Adichie
+Yuval Noah Harari
+Malcolm Gladwell
+Rowan Atkinson
+Mr. T
+Danny DeVito
+Jack Nicholson
+Dustin Hoffman
+Tom Selleck
+Matthew Perry
+Lisa Kudrow
+Courteney Cox
+David Schwimmer
+Matt LeBlanc
+Sarah Jessica Parker
+Kim Cattrall
+Bob Odenkirk
+Giancarlo Esposito
+Wentworth Miller
+Dominic Purcell
+Norman Reedus
+Andrew Lincoln
+Jensen Ackles
+Jared Padalecki
+Ian Somerhalder
+Nina Dobrev
+Paul Wesley
+Blake Lively
+Leighton Meester
+Penn Badgley
+Chace Crawford
+Lily Collins
+Shailene Woodley
+Ansel Elgort
+Miles Teller
+Austin Butler
+Jacob Elordi
+Barry Keoghan
+Paul Mescal
+Andrew Scott
+Nicholas Hoult
+Josh O'Connor
+Harris Dickinson
+Glen Powell
+Ana de Armas
+Lily-Rose Depp
+Margaret Qualley
+Maya Hawke
+Sadie Sink
+Noah Schnapp
+Gaten Matarazzo
+Caleb McLaughlin
+Joe Keery
+Natalia Dyer
+Charlie Heaton
+Iman Vellani
+Jamie Dornan
+

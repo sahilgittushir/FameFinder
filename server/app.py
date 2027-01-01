@@ -2,87 +2,79 @@
 
 Routes
   GET  /              interactive demo page
-  POST /api/predict   JSON API: multipart field "file" -> top-3 matches
-                      ?details=1 also returns the face crop, the 512-D embedding,
-                      all class probabilities and per-stage timings
+  POST /api/predict   multipart field "file" -> verdict + top-5 most similar people
+                      ?details=1 also returns the aligned face crop, the 512-D embedding and timings
+  GET  /api/people    the names in the gallery
   GET  /health        liveness + model metrics
 """
 import base64
 import os
 import sys
-import time
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import cv2
 from flask import Flask, jsonify, render_template, request
 
-from famefinder.model import LOW_CONFIDENCE, FameFinder, pretty
-from famefinder.preprocessing import decode_image, detect_and_crop
+from famefinder.model import FameFinder
+from famefinder.preprocessing import decode_image
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024  # 8 MB uploads
 
 finder = FameFinder()
+N_PEOPLE = len(finder.gallery.names)
 
 
-class PredictionError(Exception):
-    def __init__(self, message, status=422):
-        super().__init__(message)
-        self.message, self.status = message, status
-
-
-def run_prediction(file_storage):
-    if file_storage is None or file_storage.filename == "":
-        raise PredictionError("No file uploaded. Send an image in the 'file' field.", 400)
-    t0 = time.perf_counter()
-    img = decode_image(file_storage.read())
-    if img is None:
-        raise PredictionError("That file could not be read as an image.", 400)
-    face = detect_and_crop(img)
-    detect_ms = (time.perf_counter() - t0) * 1000
-    if face is None:
-        raise PredictionError("No face found. Try a clear, front-facing photo of one person.")
-    result = finder.predict_detailed(face)
-    result["detect_ms"] = detect_ms
-    result["face"] = face
-    return result
-
-
-def as_matches(ms):
-    return [{"name": m.name, "probability": round(m.probability, 4)} for m in ms]
+def not_in_gallery_message():
+    return f"Sorry, this face isn't in our list of {N_PEOPLE:,} celebrities."
 
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", classes=finder.classes, metrics=finder.metrics)
+    return jsonify(status="ok", people=N_PEOPLE, threshold=finder.threshold, metrics=finder.gallery.metrics)
+
+
+@app.get("/api/people")
+def people():
+    return jsonify(people=sorted(finder.gallery.names))
 
 
 @app.post("/api/predict")
 def api_predict():
-    try:
-        r = run_prediction(request.files.get("file"))
-    except PredictionError as e:
-        return jsonify(error=e.message), e.status
+    f = request.files.get("file")
+    if f is None or f.filename == "":
+        return jsonify(error="No file uploaded. Send an image in the 'file' field."), 400
+    img = decode_image(f.read())
+    if img is None:
+        return jsonify(error="That file could not be read as an image."), 400
+    r = finder.identify(img)
+    if r is None:
+        return jsonify(error="No face found. Try a clear, front-facing photo of one person."), 422
+    top = r["matches"][0]
     body = {
-        "matches": as_matches(r["matches"]),
-        "low_confidence": r["matches"][0].probability < LOW_CONFIDENCE,
-        "inference_ms": round(r["embed_ms"] + r["classify_ms"], 1),
+        "in_gallery": bool(r["in_gallery"]),
+        "name": top.name if r["in_gallery"] else None,
+        "message": f"This looks like {top.name}." if r["in_gallery"] else not_in_gallery_message(),
+        "matches": [{"name": m.name, "similarity": round(m.similarity, 4)} for m in r["matches"]],
+        "threshold": round(finder.threshold, 4),
+        "faces_in_photo": r["n_faces"],
+        "gallery_size": N_PEOPLE,
     }
     if request.args.get("details") in ("1", "true"):
         ok, buf = cv2.imencode(".jpg", r["face"])
         body.update(
             face_jpeg_base64=base64.b64encode(buf).decode() if ok else None,
             embedding=[round(float(v), 4) for v in r["embedding"]],
-            probabilities=as_matches(r["all"]),
-            timings_ms={k: round(r[k + "_ms"], 1) for k in ("detect", "embed", "classify")},
+            timings_ms={k: round(v, 1) for k, v in r["timings_ms"].items()},
         )
     return jsonify(body)
 
 
 @app.get("/")
 def index():
-    return render_template("index.html", classes=[pretty(c) for c in finder.classes], metrics=finder.metrics)
+    return render_template("index.html", n_people=N_PEOPLE, metrics=finder.gallery.metrics,
+                           threshold=finder.threshold, people=sorted(finder.gallery.names))
 
 
 @app.errorhandler(413)

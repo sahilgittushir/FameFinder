@@ -12,7 +12,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY famefinder ./famefinder
 COPY server ./server
-COPY artifacts/famefinder_svm.joblib artifacts/facenet.onnx artifacts/metrics.json ./artifacts/
+COPY artifacts/facenet.onnx artifacts/face_detection_yunet_2023mar.onnx artifacts/gallery.npz ./artifacts/
 
 USER app
 ENV PYTHONUNBUFFERED=1 ORT_THREADS=1 PORT=10000

@@ -1,4 +1,4 @@
-"""API tests: python -m pytest tests/"""
+"""API tests against a small fixture gallery: python -m pytest tests/"""
 import io
 import os
 import sys
@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+os.environ["FAMEFINDER_GALLERY"] = os.path.join(ROOT, "tests", "fixtures", "gallery_small.npz")
 sys.path.insert(0, os.path.join(ROOT, "server"))
 
 from app import app  # noqa: E402
@@ -19,24 +20,44 @@ def client():
     return app.test_client()
 
 
-def upload(client, path, data=None, name="photo.jpg"):
-    payload = data if data is not None else open(path, "rb").read()
-    return client.post("/api/predict", data={"file": (io.BytesIO(payload), name)},
+def post(client, data, query=""):
+    return client.post("/api/predict" + query, data={"file": (io.BytesIO(data), "photo.jpg")},
                        content_type="multipart/form-data")
+
+
+def photo(name):
+    with open(os.path.join(ROOT, "test_images", name), "rb") as f:
+        return f.read()
 
 
 def test_health(client):
     r = client.get("/health")
-    assert r.status_code == 200 and len(r.json["classes"]) == 10
+    assert r.status_code == 200 and r.json["people"] == 6
 
 
-@pytest.mark.parametrize("fname,expected", [("virat K.jpeg", "Virat Kohli"),
-                                            ("Ms Dhoni.jpeg", "MS Dhoni")])
-def test_known_faces(client, fname, expected):
-    r = upload(client, os.path.join(ROOT, "test_images", fname))
+def test_known_face_is_recognised(client):
+    r = post(client, photo("virat K.jpeg"))
     assert r.status_code == 200, r.json
-    assert r.json["matches"][0]["name"] == expected
-    assert len(r.json["matches"]) == 3
+    assert r.json["in_gallery"] is True
+    assert r.json["name"] == "Virat Kohli"
+    assert len(r.json["matches"]) == 5
+
+
+def test_face_not_in_gallery_is_rejected(client):
+    r = post(client, photo("MSD.jpeg"))  # MS Dhoni is not in the fixture gallery
+    assert r.status_code == 200
+    assert r.json["in_gallery"] is False
+    assert r.json["name"] is None
+    assert "isn't in our list" in r.json["message"]
+    assert r.json["matches"][0]["similarity"] < r.json["threshold"]
+
+
+def test_details(client):
+    d = post(client, photo("virat K.jpeg"), "?details=1").json
+    assert len(d["embedding"]) == 512
+    assert abs(np.linalg.norm(d["embedding"]) - 1) < 0.01
+    assert set(d["timings_ms"]) == {"detect", "embed", "search"}
+    assert d["face_jpeg_base64"]
 
 
 def test_missing_file(client):
@@ -44,26 +65,15 @@ def test_missing_file(client):
 
 
 def test_not_an_image(client):
-    assert upload(client, None, data=b"not an image").status_code == 400
+    assert post(client, b"not an image").status_code == 400
 
 
 def test_no_face(client):
     blank = cv2.imencode(".jpg", np.full((200, 200, 3), 255, np.uint8))[1].tobytes()
-    r = upload(client, None, data=blank)
+    r = post(client, blank)
     assert r.status_code == 422 and "No face" in r.json["error"]
 
 
-def test_html_page(client):
-    assert b"FameFinder" in client.get("/").data
-
-
-def test_details(client):
-    with open(os.path.join(ROOT, "test_images", "virat K.jpeg"), "rb") as f:
-        r = client.post("/api/predict?details=1", data={"file": (f, "v.jpg")}, content_type="multipart/form-data")
-    d = r.json
-    assert r.status_code == 200
-    assert len(d["embedding"]) == 512
-    assert len(d["probabilities"]) == 10
-    assert abs(sum(p["probability"] for p in d["probabilities"]) - 1) < 0.01
-    assert set(d["timings_ms"]) == {"detect", "embed", "classify"}
-    assert d["face_jpeg_base64"]
+def test_people_and_page(client):
+    assert len(client.get("/api/people").json["people"]) == 6
+    assert b"Search 6 celebrities" in client.get("/").data
