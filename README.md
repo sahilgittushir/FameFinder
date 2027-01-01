@@ -1,97 +1,128 @@
 # FameFinder
 
-Celebrity face recognition served as a REST API. Upload a photo and FameFinder returns the 3 most likely matches
-out of 10 known people, with calibrated probabilities.
+**Face recognition you can see inside.** Upload a photo and FameFinder finds the face, turns it into a
+512-dimensional FaceNet embedding, and asks a support vector machine which of 10 people it belongs to. The demo
+page draws each of those steps from the live model: the crop it took, the embedding it produced, and the
+probability it gave every person.
 
-**Live demo:** https://famefinder.onrender.com (free instance: the first request after 15 idle minutes takes
-about a minute to wake up)
+### ▶ Live demo: **[famefinder.onrender.com](https://famefinder.onrender.com)**
 
-![FameFinder UI](UI_Image/UI_FF.png)
+> Hosted on Render's free tier. If nobody has visited in the last 15 minutes, the first request takes about a
+> minute while the server wakes up. After that, predictions come back in well under a second.
 
-## How it works
+![The FameFinder demo page](docs/demo-page.png)
 
-```
-photo ─▶ Haar-cascade face detection + 30% margin crop (128×128)
-      ─▶ FaceNet InceptionResnetV1 (VGGFace2 weights) ─▶ 512-D embedding      [ONNX Runtime]
-      ─▶ RBF SVM with Platt scaling ─▶ top-3 names + probabilities            [scikit-learn]
-```
+## What you see when you upload a photo
 
-1. **Data** (`data_collection.py`): about 100 images per person scraped with `icrawler`.
-2. **Detection and cropping** (`face_align_and_crop.py`): an OpenCV Haar cascade keeps images with exactly one face
-   and crops it with a 30% margin. This leaves 414 faces across 10 classes (`images_aligned/`).
-3. **Embedding**: a pretrained FaceNet maps each face to 512-D, with FaceNet's fixed standardization `(x − 127.5) / 128`.
-4. **Classifier** (`train.py`): an RBF SVM (`C=10, γ=0.01`), evaluated on a stratified hold-out split and with 5-fold CV.
-5. **Export** (`export_onnx.py`): FaceNet is exported from PyTorch to ONNX and verified against PyTorch on every training
-   image (cosine similarity 1.0000, 100% identical SVM predictions). int8 quantization was evaluated (4× smaller) and
-   rejected because it changed 1.7% of predictions.
-6. **Serving** (`server/app.py`): Flask + gunicorn with ONNX Runtime and no PyTorch at runtime. Training and serving share
-   one preprocessing module (`famefinder/preprocessing.py`), so they can't drift apart.
+The page walks through the same three steps the server runs, using the real values from the API response.
+
+![Embedding heatmap and class probabilities returned by the live model](docs/model-output.png)
+
+1. **Find the face.** An OpenCV Haar cascade locates the largest face, adds a 30% margin and crops it to 128 × 128,
+   exactly as the training images were prepared.
+2. **Turn it into 512 numbers.** A pretrained FaceNet (InceptionResnetV1 with VGGFace2 weights) maps the face to a
+   512-D embedding. The page shows it as a 32 × 16 heatmap, and you can hover any cell to read its value.
+3. **Name the closest person.** An RBF SVM scores all 10 people, and Platt scaling turns those scores into
+   probabilities. If the best score is under 40%, the page says the face is probably someone the model doesn't know.
+
+Each step shows how long it took on the server.
+
+## How it was built
+
+**Data.** About 100 images per person were scraped with `icrawler` (`data_collection.py`). The Haar cascade kept
+only images with exactly one face and cropped them (`face_align_and_crop.py`), which left 414 faces across 10 people.
+
+**From handcrafted features to deep embeddings.** The first model used HOG and LBP features with an SVM and
+reached 47% accuracy. Replacing those features with FaceNet embeddings, and keeping the same simple classifier,
+lifted accuracy to about 90% (the exploration is in `model/famefinder_pipeline.ipynb`).
+
+**Reproducible training.** `train.py` embeds every face, reports a stratified hold-out score and 5-fold
+cross-validation, then refits on all the data and saves the classifier with its metrics in `artifacts/`.
+
+**Serving without PyTorch.** `export_onnx.py` exports FaceNet to ONNX and checks it against PyTorch on every
+training image. The embeddings match (cosine similarity 1.0000) and the SVM makes identical predictions. I also
+tried int8 quantization, which made the model 4× smaller but changed 1.7% of predictions, so it didn't ship.
+The server runs on ONNX Runtime with memory-lean settings, which keeps it at about 380 MB and lets it fit
+Render's 512 MB free instance.
+
+**One preprocessing path.** Training and serving import the same module (`famefinder/preprocessing.py`) for
+detection, cropping and normalization, so what the model sees in production matches what it saw in training.
+Detection runs on a copy of the photo scaled down to at most 480 px. That's 3.5–5× faster than full resolution
+and gives the same predictions.
 
 ## Results
 
 | Approach | Accuracy |
 |---|---|
-| HOG + LBP features → RBF SVM (baseline, notebook) | 47.0% hold-out |
-| FaceNet embeddings → RBF SVM | **91.6%** hold-out (83 images) · **89.9% ± 3.7%** 5-fold CV |
+| HOG + LBP features → RBF SVM (baseline) | 47.0% hold-out |
+| FaceNet embeddings → RBF SVM | **91.6%** hold-out on 83 faces, **89.9% ± 3.7%** 5-fold cross-validation |
 
 | Serving | |
 |---|---|
-| Inference (FaceNet + SVM), 1 CPU core | ~28 ms per image |
-| Face detection | cascade runs on a copy scaled to ≤480 px, 3.5–5× faster than full resolution with the same predictions |
-| Process memory (RSS) under load | ~380 MB, down from ~450 MB with ONNX Runtime memory tuning |
-| Runtime dependencies | onnxruntime, scikit-learn, OpenCV, Flask (no PyTorch) |
+| FaceNet + SVM inference | about 28 ms per image on one CPU core; about 200 ms on Render's 0.1-CPU free instance |
+| Memory | about 380 MB RSS under load, down from about 450 MB before tuning ONNX Runtime |
+| Runtime dependencies | onnxruntime, scikit-learn, OpenCV, Flask, gunicorn (no PyTorch) |
 
-**Limitations:** the model only knows 10 people and always picks among them, so the API flags low-confidence results
-(top probability under 40%). The Haar cascade works best on clear, front-facing photos.
+**Limitations.** The model knows only these 10 people and always picks one of them, which is why low-confidence
+results are flagged. The Haar cascade works best on clear, front-facing photos, and 414 training images is a
+small dataset.
 
 ## API
 
-```
-GET  /health          status, classes, model metrics
-POST /api/predict     multipart field "file" → {"matches":[{"name","probability"}], "low_confidence", "inference_ms"}
-POST /api/predict?details=1   adds "probabilities" (all 10), "embedding" (512 floats),
-                              "face_jpeg_base64" (the detected crop) and "timings_ms" {detect, embed, classify}
-```
-
-The demo page is a single server-rendered template with vanilla JavaScript. It calls `?details=1` and draws the real
-face crop, the 512-D embedding as a 32×16 heatmap, and all class probabilities, so nothing on screen is simulated.
+The demo page uses the same public endpoint you can call yourself.
 
 ```bash
 curl -F file=@photo.jpg "https://famefinder.onrender.com/api/predict?details=1"
 ```
 
-Errors: `400` (missing or unreadable file), `413` (over 8 MB), `422` (no face found).
+| Route | Returns |
+|---|---|
+| `GET /health` | status, known classes, model metrics |
+| `POST /api/predict` | `matches` (top 3 with probabilities), `low_confidence`, `inference_ms` |
+| `POST /api/predict?details=1` | also `probabilities` for all 10 people, the 512-value `embedding`, `face_jpeg_base64` and `timings_ms` for detect, embed and classify |
 
-## Run locally
+Errors come back as `400` (missing or unreadable image), `413` (over 8 MB) or `422` (no face found).
+
+## Run it locally
 
 ```bash
-pip install -r requirements.txt            # serving only
-python -m pytest tests/                    # API tests
-python server/app.py                       # http://localhost:7860
-docker build -t famefinder . && docker run -p 10000:10000 famefinder
+pip install -r requirements.txt        # serving dependencies only
+python -m pytest tests/                # API tests
+python server/app.py                   # open http://localhost:7860
 
-pip install -r requirements-train.txt      # to retrain / re-export
+# or with Docker
+docker build -t famefinder . && docker run -p 10000:10000 famefinder
+```
+
+To retrain or re-export the model:
+
+```bash
+pip install -r requirements-train.txt
 python train.py && python export_onnx.py
 ```
 
 ## Deployment
 
-- `Dockerfile`: slim Python 3.11 image, non-root user, gunicorn.
-- `render.yaml`: Render Blueprint (free Docker web service, health check on `/health`, auto-deploy from `main`).
-- `.github/workflows/ci.yml`: runs the tests and a Docker build on every push.
+The app ships as a slim Python 3.11 Docker image that runs gunicorn as a non-root user. `render.yaml` describes
+the free Render web service with a `/health` check, and GitHub Actions (`.github/workflows/ci.yml`) runs the tests
+and a Docker build on every push.
 
-## Layout
+## Project layout
 
 ```
-famefinder/       preprocessing (detect, crop, standardize) + ONNX/SVM model wrapper
-server/           Flask app (HTML upload page, JSON API, health check)
-train.py          embeddings → SVM, hold-out + 5-fold CV → artifacts/
-export_onnx.py    PyTorch → ONNX export + parity check
-artifacts/        facenet.onnx, famefinder_svm.joblib, metrics.json
-model/            exploration notebook (HOG+LBP baseline → FaceNet) + CLI predictor
-tests/            pytest API tests
+famefinder/      preprocessing (detect, crop, normalize) and the ONNX + SVM model wrapper
+server/          Flask app: demo page, JSON API, health check
+train.py         embeddings → SVM, hold-out and 5-fold CV, saves artifacts/
+export_onnx.py   PyTorch → ONNX export with a parity check
+artifacts/       facenet.onnx, famefinder_svm.joblib, metrics.json
+model/           exploration notebook (HOG + LBP baseline → FaceNet) and a CLI predictor
+tests/           pytest API tests
+docs/            README screenshots
 ```
 
 ## Author
 
-**Sahil Tushir**, [GitHub](https://github.com/sahilgittushir)
+Built by **Sahil Tushir**. [GitHub](https://github.com/sahilgittushir)
+
+The training images are photos of public figures collected from the web and used only for this non-commercial
+demo.
