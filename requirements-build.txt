@@ -1,0 +1,3 @@
+# scripts/build_gallery.py (cleaning, rule fitting, evaluation) on top of serving
+-r requirements.txt
+scikit-learn==1.5.2

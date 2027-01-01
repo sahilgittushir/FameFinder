@@ -2,7 +2,7 @@
 
 Routes
   GET  /              interactive demo page
-  POST /api/predict   multipart field "file" -> verdict + top-5 most similar people
+  POST /api/predict   multipart field "file" -> verdict, match confidence + top-5 most similar people
                       ?details=1 also returns the aligned face crop, the 512-D embedding and timings
   GET  /api/people    the names in the gallery
   GET  /health        liveness + model metrics
@@ -32,7 +32,7 @@ def not_in_gallery_message():
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", people=N_PEOPLE, threshold=finder.threshold, metrics=finder.gallery.metrics)
+    return jsonify(status="ok", people=N_PEOPLE, rule=finder.gallery.rule, metrics=finder.gallery.metrics)
 
 
 @app.get("/api/people")
@@ -57,7 +57,9 @@ def api_predict():
         "name": top.name if r["in_gallery"] else None,
         "message": f"This looks like {top.name}." if r["in_gallery"] else not_in_gallery_message(),
         "matches": [{"name": m.name, "similarity": round(m.similarity, 4)} for m in r["matches"]],
-        "threshold": round(finder.threshold, 4),
+        "confidence": round(r["confidence"], 4),
+        "confidence_needed": finder.gallery.confidence_needed,
+        "margin": round(r["margin"], 4),
         "faces_in_photo": r["n_faces"],
         "gallery_size": N_PEOPLE,
     }
@@ -74,7 +76,7 @@ def api_predict():
 @app.get("/")
 def index():
     return render_template("index.html", n_people=N_PEOPLE, metrics=finder.gallery.metrics,
-                           threshold=finder.threshold, people=sorted(finder.gallery.names))
+                           rule=finder.gallery.rule, people=sorted(finder.gallery.names))
 
 
 @app.errorhandler(413)

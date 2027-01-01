@@ -1,9 +1,14 @@
 """Face detection and alignment shared by the gallery builder and the API.
 
-YuNet (OpenCV's CNN face detector) finds faces and 5 landmarks. The face is rotated so the
-eyes are level, cropped as a square around the detection box with a margin, and resized to
-FaceNet's 160 x 160 input. Both the gallery build and serving call these functions, so the
-model always sees faces prepared the same way.
+YuNet (OpenCV's CNN face detector) finds faces and 5 landmarks. Two alignments are used:
+
+* ArcFace (recognition, served): a similarity transform maps the 5 landmarks onto the standard
+  ArcFace template, giving the 112 x 112 crop the model was trained on.
+* FaceNet (photo cleaning, build only): the face is rotated so the eyes are level, cropped as a
+  square around the detection box with a margin and resized to 160 x 160.
+
+Both the gallery build and serving call these functions, so the models always see faces
+prepared the same way.
 """
 import os
 import threading
@@ -14,6 +19,10 @@ import cv2
 import numpy as np
 
 FACENET_SIZE = 160
+ARCFACE_SIZE = 112
+# Where the eyes, nose tip and mouth corners sit in a 112 x 112 ArcFace training crop.
+ARCFACE_TEMPLATE = np.array([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
+                             [41.5493, 92.3655], [70.7299, 92.2041]], dtype=np.float32)
 MARGIN = float(os.environ.get("FACE_MARGIN", "0.2"))   # chosen on validation data (see scripts/README.md)
 DETECT_MAX_SIDE = 640
 MIN_SCORE = 0.8
@@ -61,6 +70,18 @@ def align_crop(img_bgr: np.ndarray, face: Face, margin: float = MARGIN, size: in
     m[0, 2] += size / 2 - cx
     m[1, 2] += size / 2 - cy
     return cv2.warpAffine(img_bgr, m, (size, size), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def align_arcface(img_bgr: np.ndarray, face: Face) -> np.ndarray:
+    """Similarity transform (rotation, scale, shift) from the 5 landmarks onto the ArcFace template."""
+    m, _ = cv2.estimateAffinePartial2D(face.landmarks.astype(np.float32), ARCFACE_TEMPLATE, method=cv2.LMEDS)
+    return cv2.warpAffine(img_bgr, m, (ARCFACE_SIZE, ARCFACE_SIZE), borderValue=0.0)
+
+
+def to_arcface_array(face_bgr: np.ndarray) -> np.ndarray:
+    """112 x 112 BGR crop -> float32 CHW RGB scaled to [-1, 1] ((x - 127.5) / 127.5)."""
+    rgb = cv2.cvtColor(face_bgr, cv2.COLOR_BGR2RGB)
+    return ((rgb.astype(np.float32) - 127.5) / 127.5).transpose(2, 0, 1)
 
 
 def decode_image(data: bytes) -> Optional[np.ndarray]:

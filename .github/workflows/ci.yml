@@ -1,5 +1,5 @@
 # Runs the API test suite on every push and pull request.
-# Render redeploys main automatically (render.yaml), so a red build here means don't merge.
+# A red build here means don't deploy.
 name: CI
 
 on:
@@ -16,6 +16,12 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt pytest
+      - name: Cache the ArcFace model
+        uses: actions/cache@v4
+        with:
+          path: artifacts/arcface_mbf.onnx
+          key: arcface-mbf-9cc6e4a7
+      - run: python scripts/fetch_arcface.py
       - run: python -m pytest -q tests
       - name: Docker image builds
         run: docker build -t famefinder .

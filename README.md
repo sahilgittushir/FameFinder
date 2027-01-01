@@ -1,7 +1,7 @@
 # FameFinder
 
 **Open-set celebrity face recognition you can see inside.** Upload a photo and FameFinder finds the face, turns it
-into a 512-dimensional FaceNet embedding, and searches a gallery of **338 celebrities**. It names the person when the
+into a 512-dimensional ArcFace embedding, and searches a gallery of **338 celebrities**. It names the person when the
 match is strong enough, and it says so honestly when the face isn't one it knows, instead of forcing the nearest
 celebrity onto a stranger.
 
@@ -19,13 +19,20 @@ as strangers**.
 
 | | |
 |---|---|
-| Right person in first place (closed set, 2,044 held-out photos) | **99.6%** (top 5: 100%) |
-| Known people recognised at the threshold | **95.1%** |
-| Known people matched to the **wrong** person | **0.2%** |
-| Strangers correctly turned away ("not in our list") | **95.9%** (2,196 photos of 75 unseen people) |
+| Right person in first place (closed set, 2,044 held-out photos) | **99.95%** |
+| Known people recognised | **99.5%** |
+| Known people matched to the **wrong** person | **0%** |
+| Strangers correctly turned away ("not in our list") | **99.9%** (2,196 photos of 75 unseen people) |
+| Same, averaged over 8 random gallery/stranger splits | 99.4% ± 0.2 recognised, 99.8% ± 0.3 turned away |
+| Faces shrunk to 28 px (small, blurry faces) | 93% recognised, 99.9% of strangers still turned away |
 
-The similarity threshold (0.73) was tuned on one half of the held-out photos and strangers; the numbers above come
+The decision rule and its cut-off were fitted on one half of the held-out photos and strangers; the numbers above come
 from the other, untouched half.
+
+On a second, separate photo set (`images/`, about 60–80 photos each of 10 people, 3 in the gallery and 7 not), every
+photo of the 7 strangers was turned away, and 94–99% of photos of the 3 known people were recognised. The misses are
+side profiles, a cartoon and a full-body shot with a tiny face; the two "wrong" answers turned out to be mislabelled
+photos (a photo filed as MS Dhoni that is Disha Patani, and one filed as Virat Kohli that is MS Dhoni).
 
 | A known face | A face that isn't in the gallery |
 |---|---|
@@ -34,20 +41,53 @@ from the other, untouched half.
 ## How it works
 
 ```
-photo ─▶ YuNet face detection + 5 landmarks ─▶ rotate so the eyes are level, crop 160×160
-      ─▶ FaceNet InceptionResnetV1 (VGGFace2 weights) ─▶ 512-D embedding        [ONNX Runtime]
-      ─▶ cosine similarity against 10,204 reference faces ─▶ best score per person
-      ─▶ above 0.73: that person  ·  below: "not in our list"
+photo ─▶ YuNet face detection + 5 landmarks ─▶ similarity transform onto the ArcFace template, 112×112
+      ─▶ ArcFace MobileFaceNet on the face and its mirror image, averaged ─▶ 512-D embedding   [ONNX Runtime]
+      ─▶ score per person = ½ · similarity to their closest photo + ½ · similarity to their average face
+      ─▶ logistic model on (top score, margin over the runner-up) ─▶ match confidence
+      ─▶ at least 21%: that person  ·  below: "not in our list"
 ```
 
 **Why a gallery instead of a classifier.** The first version of this project trained an SVM on 10 people. A
 classifier has to be retrained whenever someone is added, and it always picks one of the people it knows. A gallery
-of embeddings needs no retraining (adding a person means adding their embeddings), and a threshold gives an honest
-"I don't know".
+of embeddings needs no retraining (adding a person means adding their embeddings), and a calibrated cut-off gives an
+honest "I don't know".
 
-**Why FaceNet.** Training a face-recognition network from scratch needs millions of images. FaceNet, pretrained on
-VGGFace2, already maps faces so that photos of the same person land close together; FameFinder reuses it (transfer
-learning) and spends its effort on data quality, search and calibration.
+**Why a pretrained embedder.** Training a face-recognition network from scratch needs millions of images. A network
+trained with a metric-learning loss already maps faces so that photos of the same person land close together;
+FameFinder reuses one (transfer learning) and spends its effort on data quality, search and calibration.
+
+**Why the margin matters.** A single similarity threshold turned away real matches on hard photos (sunglasses, a small
+face in a full-body shot) that scored just under the line. Those photos still stand far ahead of everyone else in the
+gallery, while strangers usually land close to several people at once. So the decision looks at both the top score
+and its lead over the runner-up.
+
+## Experiments: how it got from 95% to 99.5%
+
+Every row uses the same cleaned photos, the same 8 random gallery/stranger splits and the same protocol (rule fitted
+on the validation half, reported on the test half). Mean ± standard deviation over the 8 splits.
+
+| Change | Top-1 % | Known recognised % | Wrong person % | Strangers turned away % | Recognised at 28 px % |
+|---|---|---|---|---|---|
+| FaceNet, closest photo, single threshold (first version) | 99.56 | 94.0 ± 0.8 | 0.05 | 97.9 ± 0.6 | 76.9 |
+| + decision on score *and* margin over the runner-up | 99.56 | 94.7 ± 0.5 | 0.00 | 98.5 ± 0.8 | 79.5 |
+| + score also uses the person's average face | 99.80 | 95.8 ± 0.7 | 0.00 | 98.8 ± 0.6 | 82.5 |
+| + mirror-image averaging | 99.77 | 96.0 ± 0.8 | 0.00 | 98.8 ± 0.7 | 82.0 |
+| ArcFace MobileFaceNet instead, closest photo, single threshold | 99.80 | 98.8 ± 0.1 | 0.00 | 99.7 ± 0.3 | 88.0 |
+| **ArcFace with all of the above (shipped)** | **99.85** | **99.3 ± 0.3** | **0.00** | **99.8 ± 0.2** | **91.8** |
+
+Also tried: averaging a person's top 2 or top 3 photos instead of the closest one (about the same as the average-face
+blend), and a third decision feature (how far the top score stands out from the rest of the gallery, in standard
+deviations), which recognised slightly more known people but turned away fewer strangers.
+
+**Why ArcFace won.** FaceNet (InceptionResnetV1, VGGFace2 weights, 94 MB) was the first model. ArcFace MobileFaceNet
+(InsightFace `buffalo_s`, trained on WebFace600K with an additive angular margin loss) is 7× smaller (13.6 MB), faster,
+and separates identities much more cleanly: most of the gain is on hard photos, where it recognises 88% of 28 px
+faces against FaceNet's 77%. A larger ArcFace (ResNet-50, 174 MB) measured about 20× slower per face on the same CPU, too much for a
+0.1-CPU free instance when MobileFaceNet already leaves under 1% of errors, so it wasn't shipped.
+
+**FaceNet still cleans the data.** The photo cleaning runs on FaceNet embeddings, so the model that is evaluated and
+served never decided which of its own training labels to trust.
 
 ## Building the gallery: download, clean, evaluate
 
@@ -62,16 +102,20 @@ learning) and spends its effort on data quality, search and calibration.
    - photos that sit closer to another person's centroid than their own are dropped, and lookalike pairs are reported.
 4. **Split honestly:** 75 people are held out entirely as strangers; for the other 338, about 20% of photos are held
    out as probes.
-5. **Evaluate and pick the threshold:** closed-set top-1/top-5, then the threshold is tuned on one half of the probes
-   and strangers and reported on the other half (`artifacts/gallery_metrics.json`).
-6. **Export** `artifacts/gallery.npz`: names plus 10,204 float16 embeddings (about 10 MB), no photos.
+5. **Evaluate and fit the decision rule:** closed-set top-1/top-5, then the logistic rule and its cut-off are fitted on
+   one half of the probes and strangers and reported on the other half, repeated over 8 random splits, plus a
+   low-resolution stress test (`artifacts/gallery_metrics.json`).
+6. **Export** `artifacts/gallery.npz`: names, 10,204 float16 ArcFace embeddings (about 10 MB) and the rule, no photos.
 
 ## Serving
 
-- **No PyTorch at runtime.** `export_onnx.py` exports FaceNet to ONNX and checks it against PyTorch (cosine
-  similarity 1.0000). int8 quantization was tried (4× smaller) and rejected because it changed predictions.
-- **Fits a free 512 MB instance.** ONNX Runtime runs with memory-lean settings. FaceNet takes about 28 ms per face on
-  one CPU core, and searching 10,204 references takes a few milliseconds.
+- **No PyTorch at runtime.** The server runs YuNet and ArcFace through ONNX Runtime. ArcFace is downloaded from
+  InsightFace's official release and checked by SHA-256 (`scripts/fetch_arcface.py`, run by the Docker build and CI).
+  FaceNet, used only for cleaning, was exported with `export_onnx.py` and checked against PyTorch (cosine similarity
+  1.0000).
+- **Fits a free 512 MB instance with room to spare.** About 190 MB of memory in total (down from about 380 MB with
+  FaceNet). Both embeddings (face and mirror image) take about 20–30 ms on one CPU core, and the search a few
+  milliseconds.
 - **One preprocessing path.** The gallery build and the API import the same detection and alignment code
   (`famefinder/preprocessing.py`), so production faces are prepared exactly like gallery faces.
 - Flask + gunicorn in a slim Docker image, running as a non-root user; GitHub Actions runs the tests and a Docker
@@ -85,10 +129,10 @@ curl -F file=@photo.jpg "https://famefinder.onrender.com/api/predict?details=1"
 
 | Route | Returns |
 |---|---|
-| `POST /api/predict` | `in_gallery`, `name`, `message`, the 5 most similar people with cosine `similarity`, `threshold` |
+| `POST /api/predict` | `in_gallery`, `name`, `message`, the 5 most similar people with their `similarity` score, `confidence`, `confidence_needed`, `margin` |
 | `POST /api/predict?details=1` | also the 512-value `embedding`, the aligned `face_jpeg_base64` and `timings_ms` (detect, embed, search) |
 | `GET /api/people` | the names in the gallery |
-| `GET /health` | status, gallery size, threshold and metrics |
+| `GET /health` | status, gallery size, decision rule and metrics |
 
 Errors: `400` (missing or unreadable image), `413` (over 8 MB), `422` (no face found).
 
@@ -99,33 +143,39 @@ Errors: `400` (missing or unreadable image), `413` (over 8 MB), `422` (no face f
 - **Easier photos than real uploads.** Probes come from the same kind of web photos as the gallery, and cleaning keeps
   clear, single-face images. Real selfies (odd angles, low light) will be harder, and some known people will be turned
   away.
-- **FaceNet has seen celebrities.** The VGGFace2 training set contains many public figures, which can make celebrity
-  faces easier than truly unseen people.
-- **The threshold is a trade-off.** A higher threshold means fewer false matches but more known people turned away.
-  `artifacts/gallery_metrics.json` has the full threshold curve.
+- **The model has probably seen celebrities.** WebFace600K (like FaceNet's VGGFace2) was collected from celebrity
+  photos on the web, so some of these people, including some held-out strangers, may be in its training data. That can
+  make these faces easier than truly unseen people.
+- **Side profiles and cartoons.** The gallery is mostly frontal photos; strong profiles are usually turned away rather
+  than matched.
+- **The cut-off is a trade-off.** A higher cut-off means fewer false matches but more known people turned away.
+  `artifacts/gallery_metrics.json` has the full curve.
+- **Model licence.** InsightFace's pretrained models are for non-commercial research use; this is a non-commercial
+  demo, and the model file is downloaded from the official release, not redistributed here.
 
 ## Run it locally
 
 ```bash
 pip install -r requirements.txt            # serving only
+python scripts/fetch_arcface.py            # ArcFace model -> artifacts/arcface_mbf.onnx
 python -m pytest tests/                    # API tests (small fixture gallery)
 python server/app.py                       # http://localhost:7860
 
 # rebuild the gallery
-pip install -r scripts/requirements-data.txt
+pip install -r scripts/requirements-data.txt -r requirements-build.txt
 python scripts/download_images.py          # photos -> data/raw/ (gitignored)
-python scripts/build_gallery.py            # clean, split, evaluate -> artifacts/gallery.npz
+python scripts/build_gallery.py            # clean, split, fit rule, evaluate -> artifacts/gallery.npz
 ```
 
 ## Project layout
 
 ```
-famefinder/      detection and alignment (YuNet), FaceNet ONNX embedder, gallery search
+famefinder/      detection and alignment (YuNet), ArcFace/FaceNet ONNX embedders, gallery search and decision rule
 server/          Flask app: demo page, JSON API, health check
-scripts/         celebrity list, photo downloader, gallery build and evaluation
-artifacts/       facenet.onnx, face_detection_yunet_2023mar.onnx, gallery.npz, gallery_metrics.json
+scripts/         celebrity list, photo downloader, ArcFace download, gallery build and evaluation
+artifacts/       face_detection_yunet_2023mar.onnx, facenet.onnx (cleaning), gallery.npz, gallery_metrics.json
 model/           original exploration notebook (HOG+LBP baseline -> FaceNet + SVM) and a CLI predictor
-tests/           pytest API tests with a small fixture gallery
+tests/           pytest API tests with a small fixture gallery (tests/make_fixture.py rebuilds it)
 docs/            README screenshots
 ```
 

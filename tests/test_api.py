@@ -41,6 +41,8 @@ def test_known_face_is_recognised(client):
     assert r.json["in_gallery"] is True
     assert r.json["name"] == "Virat Kohli"
     assert len(r.json["matches"]) == 5
+    assert r.json["confidence"] >= r.json["confidence_needed"]
+    assert r.json["margin"] > 0
 
 
 def test_face_not_in_gallery_is_rejected(client):
@@ -49,7 +51,7 @@ def test_face_not_in_gallery_is_rejected(client):
     assert r.json["in_gallery"] is False
     assert r.json["name"] is None
     assert "isn't in our list" in r.json["message"]
-    assert r.json["matches"][0]["similarity"] < r.json["threshold"]
+    assert r.json["confidence"] < r.json["confidence_needed"]
 
 
 def test_details(client):

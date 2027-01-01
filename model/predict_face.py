@@ -21,4 +21,5 @@ if __name__ == "__main__":
     print("Match:" if r["in_gallery"] else "Not in the gallery. Closest:", r["matches"][0].name)
     for m in r["matches"]:
         print(f"  {m.name:30s} {m.similarity:.3f}")
-    print(f"(threshold {finder.threshold:.3f})")
+    print(f"match confidence {r['confidence']:.1%} (needs {finder.gallery.confidence_needed:.0%}), "
+          f"lead over runner-up {r['margin']:.3f}")

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FameFinder: see what a face-recognition model sees</title>
-  <meta name="description" content="Upload a photo and watch FaceNet turn a face into a 512-dimensional embedding, then search a gallery of celebrities, or say the face is not in it.">
+  <meta name="description" content="Upload a photo and watch ArcFace turn a face into a 512-dimensional embedding, then search a gallery of celebrities, or say the face is not in it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -119,10 +119,15 @@
     .bar .pct { text-align: right; color: var(--muted); }
     .bar.top .pct { color: var(--text); }
     .bar .track { position: relative; }
-    .bar .tline { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); opacity: .7; }
     .bar.miss.top .fill { background: #8a90c0; }
-    .threshold-key { margin-top: 12px; font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-    .threshold-key .tick { width: 2px; height: 14px; background: var(--text); opacity: .7; display: inline-block; }
+    .confidence { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); }
+    .confidence .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .94rem; }
+    .confidence .row strong { font-size: 1.15rem; }
+    .confidence .meter { position: relative; height: 12px; border-radius: 6px; background: var(--panel); margin: 10px 0 8px; }
+    .confidence .meter .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 6px; background: var(--mark); transition: width .9s cubic-bezier(.2,.7,.2,1); }
+    .confidence.miss .meter .fill { background: #8a90c0; }
+    .confidence .meter .cut { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); opacity: .8; }
+    .confidence .note { font-size: .85rem; color: var(--muted); }
     .verdict.miss { color: #f5d98f; }
     .people-search { width: 100%; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line);
       background: var(--panel); color: var(--text); font: 400 .95rem "IBM Plex Sans", system-ui, sans-serif; margin: 4px 0 12px; }
@@ -173,7 +178,7 @@
 
     <section class="hero">
       <h1>See what a face-recognition model sees.</h1>
-      <p class="lede">Drop in a photo. FaceNet compresses the face into 512 numbers, then FameFinder searches
+      <p class="lede">Drop in a photo. ArcFace compresses the face into 512 numbers, then FameFinder searches
         {{ '{:,}'.format(n_people) }} celebrities for the closest match, and says so honestly when there isn't one.
         Every value below comes from the live model.</p>
     </section>
@@ -197,13 +202,13 @@
           <div class="step">1</div>
           <h2>Find the face <span class="ms" id="t1"></span></h2>
           <div class="body">
-            <p class="explain">YuNet, a compact CNN face detector, finds the face and five landmarks. The face is rotated so
-              the eyes are level and cropped exactly the way every reference photo in the gallery was.</p>
+            <p class="explain">YuNet, a compact CNN face detector, finds the face and five landmarks. The landmarks are mapped
+              onto ArcFace's template (rotate, scale, shift), exactly the way every reference photo in the gallery was.</p>
             <div class="detect-row">
               <div class="crop" id="crop"><img id="cropImg" alt="Detected face crop"></div>
               <dl class="facts">
                 <dt>Detector</dt><dd>YuNet (OpenCV)</dd>
-                <dt>Alignment</dt><dd>eyes levelled, 160 × 160</dd>
+                <dt>Alignment</dt><dd>5 landmarks to the ArcFace template, 112 × 112</dd>
                 <dt>Faces in photo</dt><dd id="nfaces">–</dd>
               </dl>
             </div>
@@ -214,8 +219,8 @@
           <div class="step">2</div>
           <h2>Turn it into 512 numbers <span class="ms" id="t2"></span></h2>
           <div class="body">
-            <p class="explain">A pretrained FaceNet (InceptionResnetV1, VGGFace2 weights, exported to ONNX) maps the face to a
-              512-dimensional embedding. Faces of the same person land close together in this space.</p>
+            <p class="explain">A pretrained ArcFace MobileFaceNet (InsightFace, trained on WebFace600K, run with ONNX Runtime) embeds the face and its mirror image
+              and averages them into one 512-dimensional vector. Faces of the same person land close together in this space.</p>
             <div class="embed-wrap">
               <canvas id="emb" width="32" height="16" aria-label="Heatmap of the 512 embedding values"></canvas>
               <div class="legend"><span>negative</span><span class="ramp"></span><span>positive</span>
@@ -230,12 +235,17 @@
           <div class="step">3</div>
           <h2>Search {{ '{:,}'.format(n_people) }} celebrities <span class="ms" id="t3"></span></h2>
           <div class="body">
-            <p class="explain">The embedding is compared with {{ '{:,}'.format(metrics.reference_photos) }} reference faces by
-              cosine similarity. A match only counts if it clears the threshold of {{ '%.3f' % threshold }}, chosen on
-              people the model has never seen.</p>
+            <p class="explain">Every person gets a score from {{ '{:,}'.format(metrics.reference_photos) }} reference faces: the
+              average of the cosine similarity to their closest photo and to their average face. The top person only counts
+              as a match if the score is high <em>and</em> clearly ahead of the runner-up. A small logistic model, fitted on
+              people the gallery has never seen, turns those two numbers into a match confidence.</p>
             <p class="verdict" id="verdict"></p>
+            <div class="confidence" id="conf" hidden>
+              <div class="row"><span>Match confidence</span><strong id="confVal"></strong></div>
+              <div class="meter"><span class="fill" id="confFill"></span><span class="cut" style="left:{{ '%.0f' % (rule.confidence_needed * 100) }}%"></span></div>
+              <div class="note" id="confNote"></div>
+            </div>
             <div class="bars" id="bars"></div>
-            <div class="threshold-key" id="tkey" hidden><span class="tick"></span> similarity needed to count as a match</div>
           </div>
         </section>
       </div>
@@ -248,8 +258,9 @@
           <tr><td>People in the gallery</td><td>{{ '{:,}'.format(n_people) }}, {{ '{:,}'.format(metrics.reference_photos) }} reference faces</td></tr>
           <tr><td>Photos cleaned automatically</td><td>{{ '{:,}'.format(metrics.photos_after_cleaning) }} kept of {{ '{:,}'.format(metrics.photos_downloaded) }} downloaded</td></tr>
           <tr class="emph"><td>Right person in first place</td><td>{{ '%.1f' % (metrics.closed_set_top1 * 100) }}% (top 5: {{ '%.1f' % (metrics.closed_set_top5 * 100) }}%)</td></tr>
-          <tr><td>Known people recognised at the threshold</td><td>{{ '%.1f' % (metrics.open_set_test.known_correct * 100) }}%</td></tr>
+          <tr><td>Known people recognised</td><td>{{ '%.1f' % (metrics.open_set_test.known_correct * 100) }}%, wrong person {{ '%.1f' % (metrics.open_set_test.known_wrong_person * 100) }}%</td></tr>
           <tr><td>Strangers correctly turned away</td><td>{{ '%.1f' % (metrics.open_set_test.strangers_rejected * 100) }}% of {{ metrics.held_out_strangers }} unseen people</td></tr>
+          <tr><td>Across {{ metrics.splits_evaluated }} random splits</td><td>{{ '%.1f' % (metrics.open_set_over_splits.known_correct.mean * 100) }}% ± {{ '%.1f' % (metrics.open_set_over_splits.known_correct.std * 100) }} recognised, {{ '%.1f' % (metrics.open_set_over_splits.strangers_rejected.mean * 100) }}% ± {{ '%.1f' % (metrics.open_set_over_splits.strangers_rejected.std * 100) }} turned away</td></tr>
           <tr><td>Serving</td><td>Flask + gunicorn, ONNX Runtime, no PyTorch</td></tr>
         </table>
         <h2 style="margin-top:30px">Who it knows</h2>
@@ -262,7 +273,7 @@
         <pre class="api"><code id="curl">curl -F file=@photo.jpg "{{ request.url_root }}api/predict?details=1"</code></pre>
         <button class="copy" id="copy">Copy command</button>
         <p style="margin-top:22px">The response says whether the face is in the gallery, lists the five most similar people with
-          their cosine similarity, and with <code>details=1</code> adds the 512-D embedding, the aligned face crop as base64 JPEG
+          their scores, the match confidence and the cut-off it had to clear, and with <code>details=1</code> adds the 512-D embedding, the aligned face crop as base64 JPEG
           and the time each stage took. Errors come back as <code>400</code> (no readable image),
           <code>413</code> (over 8 MB) or <code>422</code> (no face found).</p>
       </div>
@@ -341,7 +352,7 @@
     function reset() {
       ["s1", "s2", "s3"].forEach(id => $(id).classList.remove("done", "active"));
       ["t1", "t2", "t3", "verdict", "norm"].forEach(id => $(id).textContent = "");
-      $("crop").classList.remove("show"); $("bars").innerHTML = ""; $("tkey").hidden = true;
+      $("crop").classList.remove("show"); $("bars").innerHTML = ""; $("conf").hidden = true; $("confFill").style.width = "0";
       document.querySelectorAll("#people span").forEach(s => s.classList.remove("hit"));
     }
     const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
@@ -377,16 +388,21 @@
       await wait(1150); $("s2").classList.replace("active", "done");
 
       $("s3").classList.add("active"); $("t3").textContent = `${t.search} ms`;
-      const top = data.matches[0], thr = data.threshold;
+      const top = data.matches[0];
       $("verdict").textContent = data.in_gallery ? top.name : data.message;
       $("verdict").classList.toggle("miss", !data.in_gallery);
+      const pct = Math.round(data.confidence * 100), need = Math.round(data.confidence_needed * 100);
+      $("conf").hidden = false; $("conf").classList.toggle("miss", !data.in_gallery);
+      $("confVal").textContent = `${pct}%`;
+      $("confFill").dataset.w = Math.max(1, data.confidence * 100).toFixed(1);
+      $("confNote").textContent = `${top.name} leads the runner-up by ${data.margin.toFixed(3)}. ` +
+        (data.in_gallery ? `That clears the ${need}% needed to count as a match.` : `A match needs at least ${need}%.`);
       $("bars").innerHTML = data.matches.map((m, i) => {
         const w = Math.max(0, m.similarity) * 100;
         return `<div class="bar${i === 0 ? " top" : ""}${data.in_gallery ? "" : " miss"}"><span class="name">${m.name}</span>
-           <span class="track"><span class="fill" data-w="${w.toFixed(1)}"></span><span class="tline" style="left:${(thr * 100).toFixed(1)}%"></span></span>
+           <span class="track"><span class="fill" data-w="${w.toFixed(1)}"></span></span>
            <span class="pct">${m.similarity.toFixed(3)}</span></div>`;
       }).join("");
-      $("tkey").hidden = false;
       requestAnimationFrame(() => requestAnimationFrame(() =>
         document.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%")));
       document.querySelectorAll("#people span").forEach(s => s.classList.toggle("hit", data.in_gallery && s.textContent === top.name));
