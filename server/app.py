@@ -1,9 +1,10 @@
 """FameFinder Flask service.
 
 Routes
-  GET  /              upload form (server-rendered, no JS framework)
-  POST /              classify the uploaded image and render the result
+  GET  /              interactive demo page
   POST /api/predict   JSON API: multipart field "file" -> top-3 matches
+                      ?details=1 also returns the face crop, the 512-D embedding,
+                      all class probabilities and per-stage timings
   GET  /health        liveness + model metrics
 """
 import base64
@@ -34,16 +35,22 @@ class PredictionError(Exception):
 def run_prediction(file_storage):
     if file_storage is None or file_storage.filename == "":
         raise PredictionError("No file uploaded. Send an image in the 'file' field.", 400)
+    t0 = time.perf_counter()
     img = decode_image(file_storage.read())
     if img is None:
         raise PredictionError("That file could not be read as an image.", 400)
     face = detect_and_crop(img)
+    detect_ms = (time.perf_counter() - t0) * 1000
     if face is None:
         raise PredictionError("No face found. Try a clear, front-facing photo of one person.")
-    t0 = time.perf_counter()
-    matches = finder.predict(face)
-    latency_ms = (time.perf_counter() - t0) * 1000
-    return face, matches, latency_ms
+    result = finder.predict_detailed(face)
+    result["detect_ms"] = detect_ms
+    result["face"] = face
+    return result
+
+
+def as_matches(ms):
+    return [{"name": m.name, "probability": round(m.probability, 4)} for m in ms]
 
 
 @app.get("/health")
@@ -54,32 +61,28 @@ def health():
 @app.post("/api/predict")
 def api_predict():
     try:
-        _, matches, latency_ms = run_prediction(request.files.get("file"))
+        r = run_prediction(request.files.get("file"))
     except PredictionError as e:
         return jsonify(error=e.message), e.status
-    return jsonify(
-        matches=[{"name": m.name, "probability": round(m.probability, 4)} for m in matches],
-        low_confidence=matches[0].probability < LOW_CONFIDENCE,
-        inference_ms=round(latency_ms, 1),
-    )
+    body = {
+        "matches": as_matches(r["matches"]),
+        "low_confidence": r["matches"][0].probability < LOW_CONFIDENCE,
+        "inference_ms": round(r["embed_ms"] + r["classify_ms"], 1),
+    }
+    if request.args.get("details") in ("1", "true"):
+        ok, buf = cv2.imencode(".jpg", r["face"])
+        body.update(
+            face_jpeg_base64=base64.b64encode(buf).decode() if ok else None,
+            embedding=[round(float(v), 4) for v in r["embedding"]],
+            probabilities=as_matches(r["all"]),
+            timings_ms={k: round(r[k + "_ms"], 1) for k in ("detect", "embed", "classify")},
+        )
+    return jsonify(body)
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.get("/")
 def index():
-    ctx = {"classes": [pretty(c) for c in finder.classes], "metrics": finder.metrics}
-    if request.method == "POST":
-        try:
-            face, matches, latency_ms = run_prediction(request.files.get("file"))
-            ok, buf = cv2.imencode(".jpg", face)
-            ctx.update(
-                matches=matches,
-                low_confidence=matches[0].probability < LOW_CONFIDENCE,
-                latency_ms=latency_ms,
-                face_b64=base64.b64encode(buf).decode() if ok else None,
-            )
-        except PredictionError as e:
-            ctx["error"] = e.message
-    return render_template("index.html", **ctx)
+    return render_template("index.html", classes=[pretty(c) for c in finder.classes], metrics=finder.metrics)
 
 
 @app.errorhandler(413)

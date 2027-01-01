@@ -3,62 +3,390 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FameFinder — celebrity face recognition</title>
+  <title>FameFinder: see what a face-recognition model sees</title>
+  <meta name="description" content="Upload a photo and watch FaceNet turn a face into a 512-dimensional embedding, then an SVM name it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 680px;
-           margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; line-height: 1.5; }
-    h1 { margin-bottom: .2rem; }
-    .muted { color: #666; font-size: .92rem; }
-    form { margin: 1.5rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
-    button { margin-top: .6rem; padding: .45rem 1rem; }
-    .result { display: flex; gap: 1.2rem; align-items: flex-start; }
-    .result img { width: 128px; height: 128px; border-radius: 6px; }
-    table { border-collapse: collapse; }
-    td { padding: .2rem .8rem .2rem 0; }
-    .bar { background: #1a5fb4; height: 8px; border-radius: 4px; }
-    .warn { background: #fff4e5; padding: .6rem .8rem; border-radius: 6px; }
-    .error { background: #fdecea; padding: .6rem .8rem; border-radius: 6px; }
-    code { background: #f3f3f3; padding: 0 .25rem; border-radius: 3px; }
+    :root {
+      --ink: #171a36;
+      --panel: #1f2347;
+      --panel-2: #262b56;
+      --line: #363c70;
+      --text: #eceefa;
+      --muted: #a3a8cc;
+      --neg: #4a63d6;
+      --pos: #d8434f;
+      --mark: #f2c14e;
+      --radius-lg: 18px;
+      --radius-sm: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--ink); color: var(--text);
+      font: 400 16px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: var(--text); text-underline-offset: 3px; }
+    a:hover { color: var(--mark); }
+    :focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
+    code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    header { padding: 30px 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .wordmark { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .wordmark span { color: var(--muted); font-weight: 400; }
+    header nav a { color: var(--muted); font-size: .95rem; }
+
+    .hero { padding: 44px 0 30px; max-width: 780px; }
+    h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 18px; font-weight: 700; }
+    .lede { color: var(--muted); font-size: 1.12rem; max-width: 62ch; margin: 0; }
+
+    .bench { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 28px; align-items: start; padding-bottom: 56px; }
+    .bench > .upload { position: sticky; top: 24px; }
+
+    /* Upload */
+    .drop {
+      position: relative; display: grid; place-items: center; text-align: center;
+      aspect-ratio: 4 / 5; border: 1.5px dashed var(--line); border-radius: var(--radius-lg);
+      background: var(--panel); cursor: pointer; overflow: hidden; transition: border-color .2s, background .2s;
+    }
+    .drop:hover, .drop.over { border-color: var(--mark); background: var(--panel-2); }
+    .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .drop .hint { padding: 24px; pointer-events: none; }
+    .drop .hint strong { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+    .drop .hint small { color: var(--muted); }
+    .drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .drop.has-img .hint { display: none; }
+    .drop .scan { position: absolute; left: 0; right: 0; height: 3px; top: 0; background: var(--mark);
+      box-shadow: 0 0 18px var(--mark); opacity: 0; pointer-events: none; }
+    .drop.busy .scan { opacity: 1; animation: scan 1.1s ease-in-out infinite alternate; }
+    @keyframes scan { to { top: calc(100% - 3px); } }
+
+    .actions { display: flex; gap: 12px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
+    button.primary {
+      font: 600 1rem "IBM Plex Sans", sans-serif; color: var(--ink); background: var(--mark);
+      border: 0; border-radius: 999px; padding: 12px 24px; cursor: pointer; transition: transform .15s, opacity .2s;
+    }
+    button.primary:hover:not(:disabled) { transform: translateY(-1px); }
+    button.primary:disabled { opacity: .45; cursor: not-allowed; }
+    .status { color: var(--muted); font-size: .92rem; min-height: 1.4em; }
+    .status.error { color: #ff9b9b; }
+
+    /* Pipeline */
+    .pipeline { display: grid; gap: 16px; }
+    .stage {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 20px 22px; display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px;
+      transition: border-color .4s, opacity .4s;
+    }
+    .pipeline.idle .stage { opacity: .62; }
+    .stage.done { border-color: #4b528f; }
+    .step {
+      grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+      border: 1.5px solid var(--line); color: var(--muted); font-weight: 600; transition: all .3s;
+    }
+    .stage.done .step { background: var(--mark); border-color: var(--mark); color: var(--ink); }
+    .stage.active .step { border-color: var(--mark); color: var(--mark); }
+    .stage h2 { margin: 4px 0 0; font-size: 1.08rem; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+    .stage h2 .ms { color: var(--muted); font-weight: 400; font-size: .92rem; white-space: nowrap; }
+    .stage .body { grid-column: 2; }
+    .stage p.explain { color: var(--muted); margin: 2px 0 14px; font-size: .94rem; max-width: 66ch; }
+
+    .detect-row { display: flex; gap: 18px; align-items: center; }
+    .crop { width: 112px; height: 112px; border-radius: var(--radius-sm); background: var(--panel-2); flex: none; overflow: hidden; position: relative; }
+    .crop img { width: 100%; height: 100%; display: block; clip-path: inset(0 0 100% 0); transition: clip-path .7s cubic-bezier(.2,.7,.2,1); }
+    .crop.show img { clip-path: inset(0 0 0 0); }
+    .facts { display: grid; grid-template-columns: auto auto; gap: 2px 18px; font-size: .92rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; }
+
+    .embed-wrap { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    canvas#emb { width: 100%; aspect-ratio: 2 / 1; border-radius: var(--radius-sm); display: block; background: var(--panel-2); image-rendering: pixelated; cursor: crosshair; }
+    .legend { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); }
+    .legend .ramp { flex: 1; max-width: 220px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--neg), #d9dbe8, var(--pos)); }
+    .probe { font-size: .85rem; color: var(--muted); min-height: 1.3em; }
+
+    .bars { display: grid; gap: 7px; }
+    .bar { display: grid; grid-template-columns: 150px 1fr 58px; gap: 12px; align-items: center; font-size: .94rem; }
+    .bar .track { display: block; height: 10px; border-radius: 5px; background: var(--panel-2); overflow: hidden; }
+    .bar .fill { display: block; height: 100%; width: 0; border-radius: 5px; background: #5d66a8; transition: width .9s cubic-bezier(.2,.7,.2,1); }
+    .bar.top .fill { background: var(--mark); }
+    .bar.top .name { font-weight: 600; }
+    .bar .pct { text-align: right; color: var(--muted); }
+    .bar.top .pct { color: var(--text); }
+    .verdict { margin: 0 0 14px; font-size: 1.35rem; font-weight: 600; min-height: 1.5em; }
+    .note { margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(242,193,78,.12); color: #f5d98f; font-size: .92rem; display: none; }
+    .note.show { display: block; }
+
+    /* About */
+    .bench > *, .about > * { min-width: 0; }
+    .about { border-top: 1px solid var(--line); padding: 48px 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .about h2 { font-size: 1.35rem; margin: 0 0 14px; letter-spacing: -0.01em; }
+    .about p { color: var(--muted); margin: 0 0 14px; max-width: 60ch; }
+    table.card { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    table.card td { padding: 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.card td:last-child { text-align: right; }
+    table.card tr.emph td:last-child { color: var(--mark); font-weight: 600; }
+    .people { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .people span { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
+    .people span.hit { border-color: var(--mark); color: var(--mark); }
+    pre.api { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; overflow-x: auto; font-size: .86rem; margin: 0 0 10px; position: relative; }
+    .copy { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 14px; font: 500 .85rem "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; }
+    .copy:hover { color: var(--text); border-color: var(--muted); }
+
+    footer { color: var(--muted); font-size: .9rem; padding: 24px 0 40px; }
+
+    @media (max-width: 880px) {
+      .bench, .about { grid-template-columns: 1fr; }
+      .bench > .upload { position: static; }
+      .drop { aspect-ratio: 16 / 11; }
+      .bar { grid-template-columns: 112px 1fr 52px; }
+      .wrap { padding: 0 18px; }
+      .stage { grid-template-columns: 1fr; padding: 18px; }
+      .step { grid-row: auto; }
+      .stage .body { grid-column: 1; }
+      .detect-row { flex-wrap: wrap; }
+      header { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <h1>FameFinder</h1>
-  <p class="muted">Upload a photo. The face is detected with an OpenCV Haar cascade, embedded with a pretrained
-    FaceNet (InceptionResnetV1, VGGFace2, run with ONNX Runtime) and classified by an RBF SVM trained on {{ metrics.n_images }} scraped
-    face crops of {{ metrics.n_classes }} people
-    ({{ '%.1f' % (metrics.cv5_accuracy_mean * 100) }}% 5-fold cross-validated accuracy).</p>
+  <div class="wrap">
+    <header>
+      <div class="wordmark">FameFinder <span>face recognition, opened up</span></div>
+      <nav><a href="https://github.com/sahilgittushir/FameFinder">Source on GitHub</a></nav>
+    </header>
 
-  <form method="post" enctype="multipart/form-data">
-    <input type="file" name="file" accept="image/*" required>
-    <br><button type="submit">Identify</button>
-  </form>
+    <section class="hero">
+      <h1>See what a face-recognition model sees.</h1>
+      <p class="lede">Drop in a photo. FaceNet compresses the face into 512 numbers, and a support vector machine decides
+        which of 10 people those numbers sit closest to. Every value below comes from the live model.</p>
+    </section>
 
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <main class="bench">
+      <div class="upload">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" aria-label="Choose a photo">
+          <div class="hint"><strong>Drop a photo here</strong><small>or click to choose one, or paste from clipboard.<br>JPEG or PNG, one clear face, up to 8 MB.</small></div>
+          <img id="preview" alt="" hidden>
+          <div class="scan"></div>
+        </label>
+        <div class="actions">
+          <button class="primary" id="go" disabled>Identify face</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
 
-  {% if matches %}
-  <div class="result">
-    {% if face_b64 %}<img src="data:image/jpeg;base64,{{ face_b64 }}" alt="Detected face crop">{% endif %}
-    <div>
-      <table>
-        {% for m in matches %}
-        <tr>
-          <td>{% if loop.first %}<strong>{{ m.name }}</strong>{% else %}{{ m.name }}{% endif %}</td>
-          <td>{{ '%.1f' % (m.probability * 100) }}%</td>
-          <td style="width:160px"><div class="bar" style="width: {{ (m.probability * 100)|round(1) }}%"></div></td>
-        </tr>
-        {% endfor %}
-      </table>
-      <p class="muted">Inference: {{ '%.0f' % latency_ms }} ms on CPU</p>
-    </div>
+      <div class="pipeline idle" id="pipeline">
+        <section class="stage" id="s1">
+          <div class="step">1</div>
+          <h2>Find the face <span class="ms" id="t1"></span></h2>
+          <div class="body">
+            <p class="explain">An OpenCV Haar cascade finds the largest face, adds a 30% margin and crops it to 128 × 128,
+              the same way the training images were prepared.</p>
+            <div class="detect-row">
+              <div class="crop" id="crop"><img id="cropImg" alt="Detected face crop"></div>
+              <dl class="facts">
+                <dt>Detector</dt><dd>Haar cascade</dd>
+                <dt>Crop</dt><dd>128 × 128, resized to 160</dd>
+                <dt>Normalization</dt><dd>(x − 127.5) / 128</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage" id="s2">
+          <div class="step">2</div>
+          <h2>Turn it into 512 numbers <span class="ms" id="t2"></span></h2>
+          <div class="body">
+            <p class="explain">A pretrained FaceNet (InceptionResnetV1, VGGFace2 weights, exported to ONNX) maps the face to a
+              512-dimensional embedding. Faces of the same person land close together in this space.</p>
+            <div class="embed-wrap">
+              <canvas id="emb" width="32" height="16" aria-label="Heatmap of the 512 embedding values"></canvas>
+              <div class="legend"><span>negative</span><span class="ramp"></span><span>positive</span>
+                <span id="norm" style="margin-left:auto"></span></div>
+              <div class="legend" style="margin-top:-4px"><span>colour saturates at ±2.5 standard deviations</span></div>
+              <div class="probe mono" id="probe">Hover the grid to read individual dimensions.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage" id="s3">
+          <div class="step">3</div>
+          <h2>Name the closest person <span class="ms" id="t3"></span></h2>
+          <div class="body">
+            <p class="explain">An RBF support vector machine, trained on 414 embeddings, scores all 10 people. Platt scaling
+              turns the scores into probabilities.</p>
+            <p class="verdict" id="verdict"></p>
+            <div class="bars" id="bars"></div>
+            <div class="note" id="note">Low confidence. The model only knows the 10 people listed below and always picks one of
+              them, so this face is probably someone else.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <section class="about">
+      <div>
+        <h2>The model</h2>
+        <table class="card">
+          <tr><td>Training faces</td><td>{{ metrics.n_images }} crops, {{ metrics.n_classes }} people</td></tr>
+          <tr><td>Handcrafted baseline (HOG + LBP → SVM)</td><td>47.0% hold-out</td></tr>
+          <tr class="emph"><td>FaceNet embeddings → RBF SVM</td><td>{{ '%.1f' % (metrics.cv5_accuracy_mean * 100) }}% ± {{ '%.1f' % (metrics.cv5_accuracy_std * 100) }} (5-fold CV)</td></tr>
+          <tr><td>Hold-out accuracy</td><td>{{ '%.1f' % (metrics.holdout_accuracy * 100) }}% on {{ metrics.holdout_test_size }} faces</td></tr>
+          <tr><td>Serving</td><td>Flask + gunicorn, ONNX Runtime, no PyTorch</td></tr>
+        </table>
+        <h2 style="margin-top:30px">Who it knows</h2>
+        <div class="people" id="people">{% for c in classes %}<span>{{ c }}</span>{% endfor %}</div>
+      </div>
+      <div>
+        <h2>Use the API</h2>
+        <p>Everything on this page comes from one endpoint. Leave out <code>details=1</code> for just the top three matches.</p>
+        <pre class="api"><code id="curl">curl -F file=@photo.jpg "{{ request.url_root }}api/predict?details=1"</code></pre>
+        <button class="copy" id="copy">Copy command</button>
+        <p style="margin-top:22px">The response includes the top matches, all 10 probabilities, the 512-D embedding, the face crop
+          as base64 JPEG and the time each stage took. Errors come back as <code>400</code> (no readable image),
+          <code>413</code> (over 8 MB) or <code>422</code> (no face found).</p>
+      </div>
+    </section>
+
+    <footer>Built by Sahil Tushir. Scraped training images of public figures, used for a non-commercial demo.
+      <a href="https://github.com/sahilgittushir/FameFinder">Read the code</a>.</footer>
   </div>
-  {% if low_confidence %}
-  <p class="warn">Low confidence. The model only knows the {{ classes|length }} people below, so this face may be
-    someone else.</p>
-  {% endif %}
-  {% endif %}
 
-  <p class="muted">Known people: {{ classes|join(', ') }}.</p>
-  <p class="muted">JSON API: <code>curl -F file=@photo.jpg {{ request.url_root }}api/predict</code> ·
-    <a href="https://github.com/sahilgittushir/FameFinder">Source on GitHub</a></p>
+  <noscript><div class="wrap"><p>This demo needs JavaScript. You can still call the API with the curl command above.</p></div></noscript>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const drop = $("drop"), input = $("file"), preview = $("preview"), go = $("go"), status = $("status");
+    const pipeline = $("pipeline"), canvas = $("emb"), ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const W = 32, H = 16;
+    let file = null, current = null;
+
+    // Diverging colormap: blue (negative) -> light grey -> red (positive)
+    const NEG = [74, 99, 214], MID = [217, 219, 232], POS = [216, 67, 79];
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const color = t => t < 0 ? mix(MID, NEG, Math.min(1, -t)) : mix(MID, POS, Math.min(1, t));
+
+    function paint(values, scale) {
+      const img = ctx.createImageData(W, H);
+      values.forEach((v, i) => {
+        const [r, g, b] = color(v / scale);
+        img.data.set([r, g, b, 255], i * 4);
+      });
+      ctx.putImageData(img, 0, 0);
+    }
+    const noise = n => Array.from({ length: n }, () => (Math.random() - 0.5) * 0.5);
+    // Idle state: faint static noise so the grid's shape reads before any upload
+    ctx.globalAlpha = 1; paint(noise(512).map(v => v * 0.35), 1);
+
+    function animateEmbedding(target) {
+      const sd = Math.sqrt(target.reduce((s, v) => s + v * v, 0) / target.length) || 1;
+      const scale = 2.5 * sd;  // colour saturates at ±2.5σ so structure is visible
+      if (reduce) return paint(target, scale);
+      const start = noise(512).map(v => v * scale * 2), t0 = performance.now(), dur = 1100;
+      const frame = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        paint(target.map((v, i) => start[i] + (v - start[i]) * e), scale);
+        if (k < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    canvas.addEventListener("mousemove", e => {
+      if (!current) return;
+      const r = canvas.getBoundingClientRect();
+      const x = Math.floor((e.clientX - r.left) / r.width * W), y = Math.floor((e.clientY - r.top) / r.height * H);
+      const i = y * W + x;
+      if (i >= 0 && i < 512) $("probe").textContent = `dimension ${i}: ${current.embedding[i].toFixed(4)}`;
+    });
+
+    function setFile(f) {
+      if (!f || !f.type.startsWith("image/")) { say("That file isn't an image. Choose a JPEG or PNG.", true); return; }
+      file = f;
+      preview.src = URL.createObjectURL(f); preview.hidden = false;
+      drop.classList.add("has-img"); go.disabled = false; say("Ready. Press Identify face.");
+    }
+    function say(msg, err) { status.textContent = msg; status.classList.toggle("error", !!err); }
+
+    input.addEventListener("change", () => setFile(input.files[0]));
+    ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", e => setFile(e.dataTransfer.files[0]));
+    window.addEventListener("paste", e => {
+      const item = [...e.clipboardData.items].find(i => i.type.startsWith("image/"));
+      if (item) setFile(item.getAsFile());
+    });
+
+    function reset() {
+      ["s1", "s2", "s3"].forEach(id => $(id).classList.remove("done", "active"));
+      ["t1", "t2", "t3", "verdict", "norm"].forEach(id => $(id).textContent = "");
+      $("crop").classList.remove("show"); $("bars").innerHTML = ""; $("note").classList.remove("show");
+      document.querySelectorAll("#people span").forEach(s => s.classList.remove("hit"));
+    }
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+    go.addEventListener("click", async () => {
+      if (!file) return;
+      reset(); go.disabled = true; drop.classList.add("busy");
+      say("Running the model… a sleeping free server can take up to a minute to wake.");
+      const fd = new FormData(); fd.append("file", file);
+      let data;
+      try {
+        const res = await fetch("api/predict?details=1", { method: "POST", body: fd });
+        data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Request failed (${res.status}).`);
+      } catch (err) {
+        drop.classList.remove("busy"); go.disabled = false;
+        say(err.message.includes("fetch") ? "Couldn't reach the server. Check your connection and try again." : err.message, true);
+        return;
+      }
+      drop.classList.remove("busy"); pipeline.classList.remove("idle"); current = data;
+      const t = data.timings_ms;
+
+      $("s1").classList.add("active");
+      $("cropImg").src = "data:image/jpeg;base64," + data.face_jpeg_base64;
+      $("crop").classList.add("show"); $("t1").textContent = `${t.detect} ms`;
+      await wait(550); $("s1").classList.replace("active", "done");
+
+      $("s2").classList.add("active"); animateEmbedding(data.embedding);
+      const norm = Math.sqrt(data.embedding.reduce((s, v) => s + v * v, 0));
+      $("t2").textContent = `${t.embed} ms`; $("norm").textContent = `L2 norm ${norm.toFixed(3)}`;
+      $("probe").textContent = "Hover the grid to read individual dimensions.";
+      await wait(1150); $("s2").classList.replace("active", "done");
+
+      $("s3").classList.add("active"); $("t3").textContent = `${t.classify} ms`;
+      const top = data.probabilities[0];
+      $("verdict").textContent = data.low_confidence ? `Best guess: ${top.name}` : top.name;
+      $("bars").innerHTML = data.probabilities.map((p, i) =>
+        `<div class="bar${i === 0 ? " top" : ""}"><span class="name">${p.name}</span>
+           <span class="track"><span class="fill" data-w="${(p.probability * 100).toFixed(1)}"></span></span>
+           <span class="pct">${(p.probability * 100).toFixed(1)}%</span></div>`).join("");
+      requestAnimationFrame(() => requestAnimationFrame(() =>
+        document.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%")));
+      $("note").classList.toggle("show", data.low_confidence);
+      document.querySelectorAll("#people span").forEach(s => s.classList.toggle("hit", s.textContent === top.name));
+      await wait(900); $("s3").classList.replace("active", "done");
+
+      go.disabled = false;
+      say(`Done in ${(t.detect + t.embed + t.classify).toFixed(0)} ms of model time.`);
+    });
+
+    $("copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("curl").textContent); $("copy").textContent = "Copied"; }
+      catch { $("copy").textContent = "Select and copy manually"; }
+      setTimeout(() => $("copy").textContent = "Copy command", 1800);
+    });
+  })();
+  </script>
 </body>
 </html>

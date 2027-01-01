@@ -4,6 +4,7 @@ PyTorch is only needed for training and export (train.py, export_onnx.py); servi
 depends on onnxruntime, which keeps the container small enough for a 512 MB free tier.
 """
 import os
+import time
 from dataclasses import dataclass
 from typing import List
 
@@ -52,10 +53,23 @@ class FameFinder:
         self.embedder = OnnxEmbedder(onnx_path)
 
     def predict(self, face_bgr: np.ndarray, top_k: int = 3) -> List[Match]:
+        return self.predict_detailed(face_bgr, top_k)["matches"]
+
+    def predict_detailed(self, face_bgr: np.ndarray, top_k: int = 3) -> dict:
+        """Top-k matches plus the raw 512-D embedding, all class probabilities and stage timings."""
+        t0 = time.perf_counter()
         emb = self.embedder([face_bgr])
+        t1 = time.perf_counter()
         probs = self.clf.predict_proba(emb)[0]
-        order = np.argsort(probs)[::-1][:top_k]
-        return [Match(pretty(self.classes[i]), float(probs[i])) for i in order]
+        t2 = time.perf_counter()
+        order = np.argsort(probs)[::-1]
+        return {
+            "matches": [Match(pretty(self.classes[i]), float(probs[i])) for i in order[:top_k]],
+            "all": [Match(pretty(self.classes[i]), float(probs[i])) for i in order],
+            "embedding": emb[0],
+            "embed_ms": (t1 - t0) * 1000,
+            "classify_ms": (t2 - t1) * 1000,
+        }
 
 
 def pretty(label: str) -> str:

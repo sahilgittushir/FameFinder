@@ -48,10 +48,15 @@ photo ─▶ Haar-cascade face detection + 30% margin crop (128×128)
 ```
 GET  /health          status, classes, model metrics
 POST /api/predict     multipart field "file" → {"matches":[{"name","probability"}], "low_confidence", "inference_ms"}
+POST /api/predict?details=1   adds "probabilities" (all 10), "embedding" (512 floats),
+                              "face_jpeg_base64" (the detected crop) and "timings_ms" {detect, embed, classify}
 ```
 
+The demo page is a single server-rendered template with vanilla JavaScript. It calls `?details=1` and draws the real
+face crop, the 512-D embedding as a 32×16 heatmap, and all class probabilities, so nothing on screen is simulated.
+
 ```bash
-curl -F file=@photo.jpg https://famefinder.onrender.com/api/predict
+curl -F file=@photo.jpg "https://famefinder.onrender.com/api/predict?details=1"
 ```
 
 Errors: `400` (missing or unreadable file), `413` (over 8 MB), `422` (no face found).

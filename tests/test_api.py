@@ -55,3 +55,15 @@ def test_no_face(client):
 
 def test_html_page(client):
     assert b"FameFinder" in client.get("/").data
+
+
+def test_details(client):
+    with open(os.path.join(ROOT, "test_images", "virat K.jpeg"), "rb") as f:
+        r = client.post("/api/predict?details=1", data={"file": (f, "v.jpg")}, content_type="multipart/form-data")
+    d = r.json
+    assert r.status_code == 200
+    assert len(d["embedding"]) == 512
+    assert len(d["probabilities"]) == 10
+    assert abs(sum(p["probability"] for p in d["probabilities"]) - 1) < 0.01
+    assert set(d["timings_ms"]) == {"detect", "embed", "classify"}
+    assert d["face_jpeg_base64"]
