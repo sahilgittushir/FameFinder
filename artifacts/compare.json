@@ -1,0 +1,10 @@
+{
+ "threshold": 0.2549,
+ "unsure_below": 0.1749,
+ "same_person_accepted": 0.9781,
+ "different_people_accepted": 0.00104,
+ "test_pairs": {
+  "same": 12420,
+  "different": 59708
+ }
+}

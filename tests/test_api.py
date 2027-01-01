@@ -79,3 +79,31 @@ def test_no_face(client):
 def test_people_and_page(client):
     assert len(client.get("/api/people").json["people"]) == 6
     assert b"Search 6 celebrities" in client.get("/").data
+
+
+def test_samples_listed_and_runnable(client):
+    r = client.get("/api/samples")
+    assert r.status_code == 200
+    samples = r.json["samples"]
+    assert samples, "bundled samples should be listed"
+    virat = client.post("/api/predict?sample=virat_kohli")
+    assert virat.status_code == 200 and virat.json["name"] == "Virat Kohli"
+    assert client.post("/api/predict?sample=nope").status_code == 404
+
+
+def test_compare_same_and_different(client):
+    def open_img(name):
+        return open(os.path.join(ROOT, "test_images", name), "rb")
+    with open_img("virat K.jpeg") as a, open_img("virat K.jpeg") as b:
+        same = client.post("/api/compare", data={"a": (a, "a.jpg"), "b": (b, "b.jpg")})
+    assert same.status_code == 200 and same.json["verdict"] == "same" and same.json["similarity"] > 0.99
+    with open_img("virat K.jpeg") as a, open_img("MSD.jpeg") as b:
+        diff = client.post("/api/compare", data={"a": (a, "a.jpg"), "b": (b, "b.jpg")})
+    assert diff.status_code == 200 and diff.json["verdict"] == "different"
+    with open_img("virat K.jpeg") as a:
+        assert client.post("/api/compare", data={"a": (a, "a.jpg")}).status_code == 400
+
+
+def test_people_have_details(client):
+    people = client.get("/api/people").json["people"]
+    assert people and all("name" in p for p in people)

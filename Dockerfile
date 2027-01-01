@@ -19,7 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY famefinder ./famefinder
 COPY server ./server
-COPY artifacts/face_detection_yunet_2023mar.onnx artifacts/gallery.npz ./artifacts/
+COPY artifacts/face_detection_yunet_2023mar.onnx artifacts/gallery.npz artifacts/people.json artifacts/compare.json ./artifacts/
 COPY --from=model /src/artifacts/arcface_mbf.onnx ./artifacts/
 
 USER app

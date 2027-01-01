@@ -1,0 +1,2370 @@
+{
+ "people": [
+  {
+   "name": "A. P. J. Abdul Kalam",
+   "category": "Indian public life",
+   "photos": 22,
+   "lookalike": "Sudha Murty",
+   "lookalike_similarity": 0.346
+  },
+  {
+   "name": "A. R. Rahman",
+   "category": "Indian film & entertainment",
+   "photos": 31,
+   "lookalike": "Dhanush",
+   "lookalike_similarity": 0.329
+  },
+  {
+   "name": "Aamir Khan",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Gautam Gambhir",
+   "lookalike_similarity": 0.294
+  },
+  {
+   "name": "Aaron Paul",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Daniel Radcliffe",
+   "lookalike_similarity": 0.284
+  },
+  {
+   "name": "Abhinav Bindra",
+   "category": "Indian sport",
+   "photos": 17,
+   "lookalike": "Arshad Warsi",
+   "lookalike_similarity": 0.251
+  },
+  {
+   "name": "Abhishek Bachchan",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Arijit Singh",
+   "lookalike_similarity": 0.341
+  },
+  {
+   "name": "Adam Driver",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Dharmendra",
+   "lookalike_similarity": 0.218
+  },
+  {
+   "name": "Adam Sandler",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "John Boyega",
+   "lookalike_similarity": 0.205
+  },
+  {
+   "name": "Aishwarya Rai",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Deepika Padukone",
+   "lookalike_similarity": 0.309
+  },
+  {
+   "name": "Ajay Devgn",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Jackie Shroff",
+   "lookalike_similarity": 0.308
+  },
+  {
+   "name": "Akshay Kumar",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Kartik Aaryan",
+   "lookalike_similarity": 0.341
+  },
+  {
+   "name": "Al Pacino",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Steve Carell",
+   "lookalike_similarity": 0.213
+  },
+  {
+   "name": "Alia Bhatt",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Madhuri Dixit",
+   "lookalike_similarity": 0.359
+  },
+  {
+   "name": "Allu Arjun",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Shahid Kapoor",
+   "lookalike_similarity": 0.373
+  },
+  {
+   "name": "Amartya Sen",
+   "category": "Indian public life",
+   "photos": 13,
+   "lookalike": "Sudha Murty",
+   "lookalike_similarity": 0.28
+  },
+  {
+   "name": "Amit Shah",
+   "category": "Indian public life",
+   "photos": 22,
+   "lookalike": "Samuel L. Jackson",
+   "lookalike_similarity": 0.258
+  },
+  {
+   "name": "Amy Adams",
+   "category": "Hollywood & world cinema",
+   "photos": 39,
+   "lookalike": "Nicole Kidman",
+   "lookalike_similarity": 0.328
+  },
+  {
+   "name": "Anand Mahindra",
+   "category": "Indian public life",
+   "photos": 24,
+   "lookalike": "Nandan Nilekani",
+   "lookalike_similarity": 0.286
+  },
+  {
+   "name": "Andrew Garfield",
+   "category": "Hollywood & world cinema",
+   "photos": 23,
+   "lookalike": "Chris Pine",
+   "lookalike_similarity": 0.269
+  },
+  {
+   "name": "Andy Lau",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Jet Li",
+   "lookalike_similarity": 0.31
+  },
+  {
+   "name": "Angelina Jolie",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Jennifer Garner",
+   "lookalike_similarity": 0.374
+  },
+  {
+   "name": "Anne Hathaway",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Eva Mendes",
+   "lookalike_similarity": 0.29
+  },
+  {
+   "name": "Anthony Hopkins",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Elizabeth Olsen",
+   "lookalike_similarity": 0.208
+  },
+  {
+   "name": "Anupam Kher",
+   "category": "Indian film & entertainment",
+   "photos": 22,
+   "lookalike": "Jackie Shroff",
+   "lookalike_similarity": 0.292
+  },
+  {
+   "name": "Anushka Sharma",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Katrina Kaif",
+   "lookalike_similarity": 0.272
+  },
+  {
+   "name": "Anya Taylor-Joy",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Daisy Ridley",
+   "lookalike_similarity": 0.248
+  },
+  {
+   "name": "Arijit Singh",
+   "category": "Indian film & entertainment",
+   "photos": 29,
+   "lookalike": "Abhishek Bachchan",
+   "lookalike_similarity": 0.341
+  },
+  {
+   "name": "Arnold Schwarzenegger",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Tom Hanks",
+   "lookalike_similarity": 0.306
+  },
+  {
+   "name": "Arshad Warsi",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Allu Arjun",
+   "lookalike_similarity": 0.336
+  },
+  {
+   "name": "Arvind Kejriwal",
+   "category": "Indian public life",
+   "photos": 35,
+   "lookalike": "Anand Mahindra",
+   "lookalike_similarity": 0.248
+  },
+  {
+   "name": "Awkwafina",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Drew Barrymore",
+   "lookalike_similarity": 0.226
+  },
+  {
+   "name": "Ayushmann Khurrana",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Nikhil Kamath",
+   "lookalike_similarity": 0.329
+  },
+  {
+   "name": "Azim Premji",
+   "category": "Indian public life",
+   "photos": 19,
+   "lookalike": "Nandan Nilekani",
+   "lookalike_similarity": 0.344
+  },
+  {
+   "name": "Baba Ramdev",
+   "category": "Indian film & entertainment",
+   "photos": 12,
+   "lookalike": "Suryakumar Yadav",
+   "lookalike_similarity": 0.267
+  },
+  {
+   "name": "Badshah",
+   "category": "Indian film & entertainment",
+   "photos": 11,
+   "lookalike": "Prabhas",
+   "lookalike_similarity": 0.273
+  },
+  {
+   "name": "Bajrang Punia",
+   "category": "Indian sport",
+   "photos": 29,
+   "lookalike": "Diljit Dosanjh",
+   "lookalike_similarity": 0.288
+  },
+  {
+   "name": "Ben Affleck",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Chris Evans",
+   "lookalike_similarity": 0.257
+  },
+  {
+   "name": "Ben Stiller",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Steve Carell",
+   "lookalike_similarity": 0.227
+  },
+  {
+   "name": "Benedict Cumberbatch",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Eddie Murphy",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Bhuvan Bam",
+   "category": "Indian film & entertainment",
+   "photos": 26,
+   "lookalike": "Vijay",
+   "lookalike_similarity": 0.39
+  },
+  {
+   "name": "Brad Pitt",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Steve Carell",
+   "lookalike_similarity": 0.315
+  },
+  {
+   "name": "Brie Larson",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Carey Mulligan",
+   "lookalike_similarity": 0.269
+  },
+  {
+   "name": "Bruce Willis",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Ben Stiller",
+   "lookalike_similarity": 0.184
+  },
+  {
+   "name": "Bryan Cranston",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Pierce Brosnan",
+   "lookalike_similarity": 0.283
+  },
+  {
+   "name": "Byju Raveendran",
+   "category": "Indian public life",
+   "photos": 18,
+   "lookalike": "Raghuram Rajan",
+   "lookalike_similarity": 0.355
+  },
+  {
+   "name": "Cameron Diaz",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Angelina Jolie",
+   "lookalike_similarity": 0.338
+  },
+  {
+   "name": "Carey Mulligan",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Rachel McAdams",
+   "lookalike_similarity": 0.3
+  },
+  {
+   "name": "Carry Minati",
+   "category": "Indian film & entertainment",
+   "photos": 28,
+   "lookalike": "Arijit Singh",
+   "lookalike_similarity": 0.197
+  },
+  {
+   "name": "Cate Blanchett",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Emma Thompson",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Chadwick Boseman",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Rami Malek",
+   "lookalike_similarity": 0.275
+  },
+  {
+   "name": "Channing Tatum",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Matt Damon",
+   "lookalike_similarity": 0.289
+  },
+  {
+   "name": "Charlize Theron",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Nicole Kidman",
+   "lookalike_similarity": 0.419
+  },
+  {
+   "name": "Chiranjeevi",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Prabhas",
+   "lookalike_similarity": 0.548
+  },
+  {
+   "name": "Chlo\u00eb Grace Moretz",
+   "category": "Hollywood & world cinema",
+   "photos": 39,
+   "lookalike": "Elle Fanning",
+   "lookalike_similarity": 0.354
+  },
+  {
+   "name": "Chow Yun-fat",
+   "category": "Hollywood & world cinema",
+   "photos": 21,
+   "lookalike": "Ken Watanabe",
+   "lookalike_similarity": 0.284
+  },
+  {
+   "name": "Chris Evans",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Chris Hemsworth",
+   "lookalike_similarity": 0.303
+  },
+  {
+   "name": "Chris Hemsworth",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Chris Pine",
+   "lookalike_similarity": 0.4
+  },
+  {
+   "name": "Chris Pine",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Chris Hemsworth",
+   "lookalike_similarity": 0.4
+  },
+  {
+   "name": "Chris Pratt",
+   "category": "Hollywood & world cinema",
+   "photos": 31,
+   "lookalike": "Mark Wahlberg",
+   "lookalike_similarity": 0.266
+  },
+  {
+   "name": "Christian Bale",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Matthew McConaughey",
+   "lookalike_similarity": 0.331
+  },
+  {
+   "name": "Cillian Murphy",
+   "category": "Hollywood & world cinema",
+   "photos": 39,
+   "lookalike": "Kareena Kapoor",
+   "lookalike_similarity": 0.249
+  },
+  {
+   "name": "Colin Firth",
+   "category": "Hollywood & world cinema",
+   "photos": 22,
+   "lookalike": "Olivia Colman",
+   "lookalike_similarity": 0.191
+  },
+  {
+   "name": "Daisy Ridley",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Jennifer Garner",
+   "lookalike_similarity": 0.284
+  },
+  {
+   "name": "Dakota Fanning",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Elle Fanning",
+   "lookalike_similarity": 0.392
+  },
+  {
+   "name": "Dakota Johnson",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Emily Blunt",
+   "lookalike_similarity": 0.254
+  },
+  {
+   "name": "Daniel Craig",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Steve Carell",
+   "lookalike_similarity": 0.219
+  },
+  {
+   "name": "Daniel Kaluuya",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Trisha Krishnan",
+   "lookalike_similarity": 0.172
+  },
+  {
+   "name": "Daniel Radcliffe",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Robert Pattinson",
+   "lookalike_similarity": 0.338
+  },
+  {
+   "name": "David Harbour",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Matt Damon",
+   "lookalike_similarity": 0.236
+  },
+  {
+   "name": "Deepika Padukone",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Kiara Advani",
+   "lookalike_similarity": 0.357
+  },
+  {
+   "name": "Denzel Washington",
+   "category": "Hollywood & world cinema",
+   "photos": 24,
+   "lookalike": "John Boyega",
+   "lookalike_similarity": 0.274
+  },
+  {
+   "name": "Dhanush",
+   "category": "Indian film & entertainment",
+   "photos": 34,
+   "lookalike": "Vijay Sethupathi",
+   "lookalike_similarity": 0.502
+  },
+  {
+   "name": "Dharmendra",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Sunny Deol",
+   "lookalike_similarity": 0.442
+  },
+  {
+   "name": "Diljit Dosanjh",
+   "category": "Indian film & entertainment",
+   "photos": 30,
+   "lookalike": "Bajrang Punia",
+   "lookalike_similarity": 0.288
+  },
+  {
+   "name": "Disha Patani",
+   "category": "Indian film & entertainment",
+   "photos": 34,
+   "lookalike": "Shraddha Kapoor",
+   "lookalike_similarity": 0.34
+  },
+  {
+   "name": "Donnie Yen",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Jackie Chan",
+   "lookalike_similarity": 0.281
+  },
+  {
+   "name": "Drew Barrymore",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Gal Gadot",
+   "lookalike_similarity": 0.304
+  },
+  {
+   "name": "Droupadi Murmu",
+   "category": "Indian public life",
+   "photos": 28,
+   "lookalike": "Narayana Murthy",
+   "lookalike_similarity": 0.198
+  },
+  {
+   "name": "Dulquer Salmaan",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Varun Dhawan",
+   "lookalike_similarity": 0.339
+  },
+  {
+   "name": "Dwayne Johnson",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Vin Diesel",
+   "lookalike_similarity": 0.254
+  },
+  {
+   "name": "Eddie Murphy",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Benedict Cumberbatch",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Eddie Redmayne",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Owen Wilson",
+   "lookalike_similarity": 0.275
+  },
+  {
+   "name": "Elizabeth Olsen",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Elle Fanning",
+   "lookalike_similarity": 0.382
+  },
+  {
+   "name": "Elle Fanning",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Dakota Fanning",
+   "lookalike_similarity": 0.392
+  },
+  {
+   "name": "Emily Blunt",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Jennifer Connelly",
+   "lookalike_similarity": 0.291
+  },
+  {
+   "name": "Emma Stone",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Margot Robbie",
+   "lookalike_similarity": 0.328
+  },
+  {
+   "name": "Emma Thompson",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Cate Blanchett",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Emma Watson",
+   "category": "Hollywood & world cinema",
+   "photos": 27,
+   "lookalike": "Kristen Stewart",
+   "lookalike_similarity": 0.294
+  },
+  {
+   "name": "Eva Mendes",
+   "category": "Hollywood & world cinema",
+   "photos": 21,
+   "lookalike": "Jacqueline Fernandez",
+   "lookalike_similarity": 0.355
+  },
+  {
+   "name": "Fahadh Faasil",
+   "category": "Indian film & entertainment",
+   "photos": 28,
+   "lookalike": "Arijit Singh",
+   "lookalike_similarity": 0.315
+  },
+  {
+   "name": "Falguni Nayar",
+   "category": "Indian public life",
+   "photos": 10,
+   "lookalike": "Kareena Kapoor",
+   "lookalike_similarity": 0.249
+  },
+  {
+   "name": "Fan Bingbing",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Tabu",
+   "lookalike_similarity": 0.264
+  },
+  {
+   "name": "Finn Wolfhard",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Sonam Kapoor",
+   "lookalike_similarity": 0.223
+  },
+  {
+   "name": "Florence Pugh",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Zendaya",
+   "lookalike_similarity": 0.292
+  },
+  {
+   "name": "Gal Gadot",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Natalie Portman",
+   "lookalike_similarity": 0.33
+  },
+  {
+   "name": "Gautam Adani",
+   "category": "Indian public life",
+   "photos": 27,
+   "lookalike": "Chiranjeevi",
+   "lookalike_similarity": 0.228
+  },
+  {
+   "name": "Gautam Gambhir",
+   "category": "Indian sport",
+   "photos": 31,
+   "lookalike": "Nikhil Kamath",
+   "lookalike_similarity": 0.345
+  },
+  {
+   "name": "George Clooney",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Akshay Kumar",
+   "lookalike_similarity": 0.271
+  },
+  {
+   "name": "Gukesh Dommaraju",
+   "category": "Indian sport",
+   "photos": 22,
+   "lookalike": "Jasprit Bumrah",
+   "lookalike_similarity": 0.258
+  },
+  {
+   "name": "Gwyneth Paltrow",
+   "category": "Hollywood & world cinema",
+   "photos": 31,
+   "lookalike": "Sof\u00eda Vergara",
+   "lookalike_similarity": 0.269
+  },
+  {
+   "name": "Hailee Steinfeld",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Rachel Zegler",
+   "lookalike_similarity": 0.283
+  },
+  {
+   "name": "Halle Berry",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Winona Ryder",
+   "lookalike_similarity": 0.298
+  },
+  {
+   "name": "Harbhajan Singh",
+   "category": "Indian sport",
+   "photos": 31,
+   "lookalike": "Honey Singh",
+   "lookalike_similarity": 0.416
+  },
+  {
+   "name": "Hardik Pandya",
+   "category": "Indian sport",
+   "photos": 25,
+   "lookalike": "Shreyas Iyer",
+   "lookalike_similarity": 0.329
+  },
+  {
+   "name": "Harrison Ford",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Dakota Fanning",
+   "lookalike_similarity": 0.175
+  },
+  {
+   "name": "Helen Mirren",
+   "category": "Hollywood & world cinema",
+   "photos": 25,
+   "lookalike": "Rosamund Pike",
+   "lookalike_similarity": 0.213
+  },
+  {
+   "name": "Henry Cavill",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Amy Adams",
+   "lookalike_similarity": 0.275
+  },
+  {
+   "name": "Hiroyuki Sanada",
+   "category": "Hollywood & world cinema",
+   "photos": 18,
+   "lookalike": "Steven Yeun",
+   "lookalike_similarity": 0.305
+  },
+  {
+   "name": "Honey Singh",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Harbhajan Singh",
+   "lookalike_similarity": 0.416
+  },
+  {
+   "name": "Hrithik Roshan",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Kapil Sharma",
+   "lookalike_similarity": 0.294
+  },
+  {
+   "name": "Hugh Grant",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Matthew McConaughey",
+   "lookalike_similarity": 0.273
+  },
+  {
+   "name": "Hugh Jackman",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Matthew McConaughey",
+   "lookalike_similarity": 0.315
+  },
+  {
+   "name": "Ian McKellen",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Tom Hanks",
+   "lookalike_similarity": 0.267
+  },
+  {
+   "name": "Jackie Chan",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Donnie Yen",
+   "lookalike_similarity": 0.281
+  },
+  {
+   "name": "Jackie Shroff",
+   "category": "Indian film & entertainment",
+   "photos": 25,
+   "lookalike": "Tiger Shroff",
+   "lookalike_similarity": 0.41
+  },
+  {
+   "name": "Jacqueline Fernandez",
+   "category": "Indian film & entertainment",
+   "photos": 38,
+   "lookalike": "Priyanka Chopra",
+   "lookalike_similarity": 0.359
+  },
+  {
+   "name": "Jamie Foxx",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Will Smith",
+   "lookalike_similarity": 0.205
+  },
+  {
+   "name": "Janhvi Kapoor",
+   "category": "Indian film & entertainment",
+   "photos": 31,
+   "lookalike": "Sai Pallavi",
+   "lookalike_similarity": 0.263
+  },
+  {
+   "name": "Jared Leto",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Daniel Radcliffe",
+   "lookalike_similarity": 0.223
+  },
+  {
+   "name": "Jason Bateman",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Tom Cruise",
+   "lookalike_similarity": 0.341
+  },
+  {
+   "name": "Jason Momoa",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Chris Pine",
+   "lookalike_similarity": 0.252
+  },
+  {
+   "name": "Jasprit Bumrah",
+   "category": "Indian sport",
+   "photos": 25,
+   "lookalike": "Ravindra Jadeja",
+   "lookalike_similarity": 0.404
+  },
+  {
+   "name": "Jenna Ortega",
+   "category": "Hollywood & world cinema",
+   "photos": 39,
+   "lookalike": "Mila Kunis",
+   "lookalike_similarity": 0.268
+  },
+  {
+   "name": "Jennifer Aniston",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Elizabeth Olsen",
+   "lookalike_similarity": 0.228
+  },
+  {
+   "name": "Jennifer Connelly",
+   "category": "Hollywood & world cinema",
+   "photos": 27,
+   "lookalike": "Emily Blunt",
+   "lookalike_similarity": 0.291
+  },
+  {
+   "name": "Jennifer Garner",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Angelina Jolie",
+   "lookalike_similarity": 0.374
+  },
+  {
+   "name": "Jennifer Lawrence",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Madhuri Dixit",
+   "lookalike_similarity": 0.29
+  },
+  {
+   "name": "Jeremy Renner",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Jason Bateman",
+   "lookalike_similarity": 0.223
+  },
+  {
+   "name": "Jessica Alba",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Gal Gadot",
+   "lookalike_similarity": 0.246
+  },
+  {
+   "name": "Jessica Chastain",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Cameron Diaz",
+   "lookalike_similarity": 0.319
+  },
+  {
+   "name": "Jet Li",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Andy Lau",
+   "lookalike_similarity": 0.31
+  },
+  {
+   "name": "Jim Carrey",
+   "category": "Hollywood & world cinema",
+   "photos": 23,
+   "lookalike": "Jet Li",
+   "lookalike_similarity": 0.269
+  },
+  {
+   "name": "Jodie Comer",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Mahershala Ali",
+   "lookalike_similarity": 0.254
+  },
+  {
+   "name": "John Abraham",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Kartik Aaryan",
+   "lookalike_similarity": 0.384
+  },
+  {
+   "name": "John Boyega",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Denzel Washington",
+   "lookalike_similarity": 0.274
+  },
+  {
+   "name": "John Cho",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Andy Lau",
+   "lookalike_similarity": 0.232
+  },
+  {
+   "name": "John Travolta",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Chris Hemsworth",
+   "lookalike_similarity": 0.256
+  },
+  {
+   "name": "Johnny Depp",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Leonardo DiCaprio",
+   "lookalike_similarity": 0.219
+  },
+  {
+   "name": "Jon Hamm",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Nawazuddin Siddiqui",
+   "lookalike_similarity": 0.249
+  },
+  {
+   "name": "Jonah Hill",
+   "category": "Hollywood & world cinema",
+   "photos": 25,
+   "lookalike": "Mark Ruffalo",
+   "lookalike_similarity": 0.22
+  },
+  {
+   "name": "Jr NTR",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Vijay Sethupathi",
+   "lookalike_similarity": 0.387
+  },
+  {
+   "name": "Judi Dench",
+   "category": "Hollywood & world cinema",
+   "photos": 25,
+   "lookalike": "Vinesh Phogat",
+   "lookalike_similarity": 0.207
+  },
+  {
+   "name": "Juhi Chawla",
+   "category": "Indian film & entertainment",
+   "photos": 39,
+   "lookalike": "Priyanka Chopra",
+   "lookalike_similarity": 0.388
+  },
+  {
+   "name": "Julia Roberts",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Jessica Chastain",
+   "lookalike_similarity": 0.308
+  },
+  {
+   "name": "KL Rahul",
+   "category": "Indian sport",
+   "photos": 31,
+   "lookalike": "Mohammed Shami",
+   "lookalike_similarity": 0.412
+  },
+  {
+   "name": "Kailash Satyarthi",
+   "category": "Indian public life",
+   "photos": 17,
+   "lookalike": "Mohanlal",
+   "lookalike_similarity": 0.195
+  },
+  {
+   "name": "Kamal Haasan",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Sanjay Dutt",
+   "lookalike_similarity": 0.325
+  },
+  {
+   "name": "Kangana Ranaut",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Trisha Krishnan",
+   "lookalike_similarity": 0.324
+  },
+  {
+   "name": "Kapil Dev",
+   "category": "Indian sport",
+   "photos": 19,
+   "lookalike": "Mammootty",
+   "lookalike_similarity": 0.301
+  },
+  {
+   "name": "Kapil Sharma",
+   "category": "Indian film & entertainment",
+   "photos": 22,
+   "lookalike": "Rishabh Pant",
+   "lookalike_similarity": 0.327
+  },
+  {
+   "name": "Kareena Kapoor",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Mithali Raj",
+   "lookalike_similarity": 0.317
+  },
+  {
+   "name": "Kartik Aaryan",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "John Abraham",
+   "lookalike_similarity": 0.384
+  },
+  {
+   "name": "Katrina Kaif",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Nora Fatehi",
+   "lookalike_similarity": 0.298
+  },
+  {
+   "name": "Ke Huy Quan",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Andrew Garfield",
+   "lookalike_similarity": 0.229
+  },
+  {
+   "name": "Keerthy Suresh",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Madhuri Dixit",
+   "lookalike_similarity": 0.348
+  },
+  {
+   "name": "Keira Knightley",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Natalie Portman",
+   "lookalike_similarity": 0.328
+  },
+  {
+   "name": "Ken Watanabe",
+   "category": "Hollywood & world cinema",
+   "photos": 12,
+   "lookalike": "Chow Yun-fat",
+   "lookalike_similarity": 0.284
+  },
+  {
+   "name": "Kiara Advani",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Madhuri Dixit",
+   "lookalike_similarity": 0.381
+  },
+  {
+   "name": "Kiran Mazumdar-Shaw",
+   "category": "Indian public life",
+   "photos": 21,
+   "lookalike": "Tabu",
+   "lookalike_similarity": 0.19
+  },
+  {
+   "name": "Kishore Kumar",
+   "category": "Indian film & entertainment",
+   "photos": 27,
+   "lookalike": "MS Dhoni",
+   "lookalike_similarity": 0.277
+  },
+  {
+   "name": "Kit Harington",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Andy Lau",
+   "lookalike_similarity": 0.231
+  },
+  {
+   "name": "Kristen Stewart",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Emma Watson",
+   "lookalike_similarity": 0.294
+  },
+  {
+   "name": "Kriti Sanon",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Alia Bhatt",
+   "lookalike_similarity": 0.355
+  },
+  {
+   "name": "Kunal Nayyar",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Nikhil Kamath",
+   "lookalike_similarity": 0.28
+  },
+  {
+   "name": "Kunal Shah",
+   "category": "Indian public life",
+   "photos": 21,
+   "lookalike": "Ravichandran Ashwin",
+   "lookalike_similarity": 0.287
+  },
+  {
+   "name": "Leander Paes",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Mukesh Ambani",
+   "lookalike_similarity": 0.318
+  },
+  {
+   "name": "Lena Headey",
+   "category": "Hollywood & world cinema",
+   "photos": 40,
+   "lookalike": "Margot Robbie",
+   "lookalike_similarity": 0.281
+  },
+  {
+   "name": "Leonardo DiCaprio",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Brad Pitt",
+   "lookalike_similarity": 0.313
+  },
+  {
+   "name": "Liam Neeson",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Tom Hiddleston",
+   "lookalike_similarity": 0.227
+  },
+  {
+   "name": "Lily James",
+   "category": "Hollywood & world cinema",
+   "photos": 39,
+   "lookalike": "Daisy Ridley",
+   "lookalike_similarity": 0.263
+  },
+  {
+   "name": "Liu Yifei",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Fan Bingbing",
+   "lookalike_similarity": 0.211
+  },
+  {
+   "name": "Lucy Liu",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Cate Blanchett",
+   "lookalike_similarity": 0.279
+  },
+  {
+   "name": "Lupita Nyong'o",
+   "category": "Hollywood & world cinema",
+   "photos": 27,
+   "lookalike": "Brie Larson",
+   "lookalike_similarity": 0.225
+  },
+  {
+   "name": "MS Dhoni",
+   "category": "Indian sport",
+   "photos": 30,
+   "lookalike": "Vijay Sethupathi",
+   "lookalike_similarity": 0.33
+  },
+  {
+   "name": "Madhuri Dixit",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Kiara Advani",
+   "lookalike_similarity": 0.381
+  },
+  {
+   "name": "Maggie Smith",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Viola Davis",
+   "lookalike_similarity": 0.214
+  },
+  {
+   "name": "Mahershala Ali",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Eddie Murphy",
+   "lookalike_similarity": 0.272
+  },
+  {
+   "name": "Mahesh Babu",
+   "category": "Indian film & entertainment",
+   "photos": 32,
+   "lookalike": "Varun Dhawan",
+   "lookalike_similarity": 0.351
+  },
+  {
+   "name": "Mahesh Bhupathi",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Rahul Dravid",
+   "lookalike_similarity": 0.307
+  },
+  {
+   "name": "Maisie Williams",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Rachel Zegler",
+   "lookalike_similarity": 0.354
+  },
+  {
+   "name": "Malala Yousafzai",
+   "category": "Indian public life",
+   "photos": 29,
+   "lookalike": "Pooja Hegde",
+   "lookalike_similarity": 0.3
+  },
+  {
+   "name": "Mamata Banerjee",
+   "category": "Indian public life",
+   "photos": 28,
+   "lookalike": "Nitin Gadkari",
+   "lookalike_similarity": 0.269
+  },
+  {
+   "name": "Mammootty",
+   "category": "Indian film & entertainment",
+   "photos": 29,
+   "lookalike": "Chiranjeevi",
+   "lookalike_similarity": 0.493
+  },
+  {
+   "name": "Manmohan Singh",
+   "category": "Indian public life",
+   "photos": 19,
+   "lookalike": "Narendra Modi",
+   "lookalike_similarity": 0.302
+  },
+  {
+   "name": "Manoj Bajpayee",
+   "category": "Indian film & entertainment",
+   "photos": 26,
+   "lookalike": "Chiranjeevi",
+   "lookalike_similarity": 0.364
+  },
+  {
+   "name": "Margot Robbie",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Emma Stone",
+   "lookalike_similarity": 0.328
+  },
+  {
+   "name": "Mark Ruffalo",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Jonah Hill",
+   "lookalike_similarity": 0.22
+  },
+  {
+   "name": "Mark Wahlberg",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Chris Pratt",
+   "lookalike_similarity": 0.266
+  },
+  {
+   "name": "Mary Kom",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Mirabai Chanu",
+   "lookalike_similarity": 0.328
+  },
+  {
+   "name": "Matt Damon",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Channing Tatum",
+   "lookalike_similarity": 0.289
+  },
+  {
+   "name": "Matthew McConaughey",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Christian Bale",
+   "lookalike_similarity": 0.331
+  },
+  {
+   "name": "Megan Fox",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Daisy Ridley",
+   "lookalike_similarity": 0.257
+  },
+  {
+   "name": "Meryl Streep",
+   "category": "Hollywood & world cinema",
+   "photos": 31,
+   "lookalike": "Ranveer Allahbadia",
+   "lookalike_similarity": 0.206
+  },
+  {
+   "name": "Michael B. Jordan",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Owen Wilson",
+   "lookalike_similarity": 0.196
+  },
+  {
+   "name": "Mila Kunis",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Jenna Ortega",
+   "lookalike_similarity": 0.268
+  },
+  {
+   "name": "Milkha Singh",
+   "category": "Indian sport",
+   "photos": 16,
+   "lookalike": "Mahesh Bhupathi",
+   "lookalike_similarity": 0.237
+  },
+  {
+   "name": "Millie Bobby Brown",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Keira Knightley",
+   "lookalike_similarity": 0.255
+  },
+  {
+   "name": "Mindy Kaling",
+   "category": "Hollywood & world cinema",
+   "photos": 16,
+   "lookalike": "Rani Mukerji",
+   "lookalike_similarity": 0.263
+  },
+  {
+   "name": "Mirabai Chanu",
+   "category": "Indian sport",
+   "photos": 31,
+   "lookalike": "Mary Kom",
+   "lookalike_similarity": 0.328
+  },
+  {
+   "name": "Mithali Raj",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Sai Pallavi",
+   "lookalike_similarity": 0.404
+  },
+  {
+   "name": "Mohammed Shami",
+   "category": "Indian sport",
+   "photos": 26,
+   "lookalike": "KL Rahul",
+   "lookalike_similarity": 0.412
+  },
+  {
+   "name": "Mohanlal",
+   "category": "Indian film & entertainment",
+   "photos": 28,
+   "lookalike": "Dhanush",
+   "lookalike_similarity": 0.314
+  },
+  {
+   "name": "Morgan Freeman",
+   "category": "Hollywood & world cinema",
+   "photos": 32,
+   "lookalike": "Milkha Singh",
+   "lookalike_similarity": 0.176
+  },
+  {
+   "name": "Mukesh Ambani",
+   "category": "Indian public life",
+   "photos": 23,
+   "lookalike": "Leander Paes",
+   "lookalike_similarity": 0.318
+  },
+  {
+   "name": "Nandan Nilekani",
+   "category": "Indian public life",
+   "photos": 23,
+   "lookalike": "Azim Premji",
+   "lookalike_similarity": 0.344
+  },
+  {
+   "name": "Naomi Scott",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Vidya Balan",
+   "lookalike_similarity": 0.327
+  },
+  {
+   "name": "Narayana Murthy",
+   "category": "Indian public life",
+   "photos": 15,
+   "lookalike": "Yogi Adityanath",
+   "lookalike_similarity": 0.225
+  },
+  {
+   "name": "Narendra Modi",
+   "category": "Indian public life",
+   "photos": 22,
+   "lookalike": "Manmohan Singh",
+   "lookalike_similarity": 0.302
+  },
+  {
+   "name": "Naseeruddin Shah",
+   "category": "Indian film & entertainment",
+   "photos": 18,
+   "lookalike": "Sunil Gavaskar",
+   "lookalike_similarity": 0.221
+  },
+  {
+   "name": "Natalie Portman",
+   "category": "Hollywood & world cinema",
+   "photos": 27,
+   "lookalike": "Gal Gadot",
+   "lookalike_similarity": 0.33
+  },
+  {
+   "name": "Nawazuddin Siddiqui",
+   "category": "Indian film & entertainment",
+   "photos": 30,
+   "lookalike": "Salman Khan",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Neeraj Chopra",
+   "category": "Indian sport",
+   "photos": 35,
+   "lookalike": "John Abraham",
+   "lookalike_similarity": 0.246
+  },
+  {
+   "name": "Neha Kakkar",
+   "category": "Indian film & entertainment",
+   "photos": 34,
+   "lookalike": "Janhvi Kapoor",
+   "lookalike_similarity": 0.249
+  },
+  {
+   "name": "Nicolas Cage",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Tiger Shroff",
+   "lookalike_similarity": 0.286
+  },
+  {
+   "name": "Nicole Kidman",
+   "category": "Hollywood & world cinema",
+   "photos": 25,
+   "lookalike": "Charlize Theron",
+   "lookalike_similarity": 0.419
+  },
+  {
+   "name": "Nikhil Kamath",
+   "category": "Indian public life",
+   "photos": 25,
+   "lookalike": "Gautam Gambhir",
+   "lookalike_similarity": 0.345
+  },
+  {
+   "name": "Nikolaj Coster-Waldau",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Henry Cavill",
+   "lookalike_similarity": 0.234
+  },
+  {
+   "name": "Nirmala Sitharaman",
+   "category": "Indian public life",
+   "photos": 30,
+   "lookalike": "Sudha Murty",
+   "lookalike_similarity": 0.344
+  },
+  {
+   "name": "Nita Ambani",
+   "category": "Indian public life",
+   "photos": 18,
+   "lookalike": "Aishwarya Rai",
+   "lookalike_similarity": 0.214
+  },
+  {
+   "name": "Nitin Gadkari",
+   "category": "Indian public life",
+   "photos": 26,
+   "lookalike": "Mukesh Ambani",
+   "lookalike_similarity": 0.311
+  },
+  {
+   "name": "Nora Fatehi",
+   "category": "Indian film & entertainment",
+   "photos": 40,
+   "lookalike": "Katrina Kaif",
+   "lookalike_similarity": 0.298
+  },
+  {
+   "name": "Octavia Spencer",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Eddie Redmayne",
+   "lookalike_similarity": 0.214
+  },
+  {
+   "name": "Olivia Colman",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Rachel McAdams",
+   "lookalike_similarity": 0.274
+  },
+  {
+   "name": "Oscar Isaac",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Baba Ramdev",
+   "lookalike_similarity": 0.262
+  },
+  {
+   "name": "Owen Wilson",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Eddie Redmayne",
+   "lookalike_similarity": 0.275
+  },
+  {
+   "name": "PV Sindhu",
+   "category": "Indian sport",
+   "photos": 30,
+   "lookalike": "Smriti Mandhana",
+   "lookalike_similarity": 0.305
+  },
+  {
+   "name": "Pankaj Tripathi",
+   "category": "Indian film & entertainment",
+   "photos": 23,
+   "lookalike": "Zaheer Khan",
+   "lookalike_similarity": 0.291
+  },
+  {
+   "name": "Patrick Stewart",
+   "category": "Hollywood & world cinema",
+   "photos": 36,
+   "lookalike": "Ian McKellen",
+   "lookalike_similarity": 0.22
+  },
+  {
+   "name": "Paul Rudd",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Matthew McConaughey",
+   "lookalike_similarity": 0.252
+  },
+  {
+   "name": "Peter Dinklage",
+   "category": "Hollywood & world cinema",
+   "photos": 18,
+   "lookalike": "David Harbour",
+   "lookalike_similarity": 0.232
+  },
+  {
+   "name": "Phoebe Waller-Bridge",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Olivia Colman",
+   "lookalike_similarity": 0.25
+  },
+  {
+   "name": "Pierce Brosnan",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Bryan Cranston",
+   "lookalike_similarity": 0.283
+  },
+  {
+   "name": "Pooja Hegde",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Rashmika Mandanna",
+   "lookalike_similarity": 0.384
+  },
+  {
+   "name": "Prabhas",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Chiranjeevi",
+   "lookalike_similarity": 0.548
+  },
+  {
+   "name": "Preity Zinta",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Madhuri Dixit",
+   "lookalike_similarity": 0.318
+  },
+  {
+   "name": "Priyanka Chopra",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Juhi Chawla",
+   "lookalike_similarity": 0.388
+  },
+  {
+   "name": "Rachel McAdams",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Carey Mulligan",
+   "lookalike_similarity": 0.3
+  },
+  {
+   "name": "Rachel Zegler",
+   "category": "Hollywood & world cinema",
+   "photos": 27,
+   "lookalike": "Maisie Williams",
+   "lookalike_similarity": 0.354
+  },
+  {
+   "name": "Raghuram Rajan",
+   "category": "Indian public life",
+   "photos": 17,
+   "lookalike": "Byju Raveendran",
+   "lookalike_similarity": 0.355
+  },
+  {
+   "name": "Rahul Dravid",
+   "category": "Indian sport",
+   "photos": 25,
+   "lookalike": "Mahesh Bhupathi",
+   "lookalike_similarity": 0.307
+  },
+  {
+   "name": "Rahul Gandhi",
+   "category": "Indian public life",
+   "photos": 24,
+   "lookalike": "Kapil Dev",
+   "lookalike_similarity": 0.206
+  },
+  {
+   "name": "Rajkummar Rao",
+   "category": "Indian film & entertainment",
+   "photos": 29,
+   "lookalike": "Varun Dhawan",
+   "lookalike_similarity": 0.287
+  },
+  {
+   "name": "Rajnath Singh",
+   "category": "Indian public life",
+   "photos": 31,
+   "lookalike": "Sunil Gavaskar",
+   "lookalike_similarity": 0.237
+  },
+  {
+   "name": "Ram Charan",
+   "category": "Indian film & entertainment",
+   "photos": 38,
+   "lookalike": "Mammootty",
+   "lookalike_similarity": 0.438
+  },
+  {
+   "name": "Rami Malek",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Chadwick Boseman",
+   "lookalike_similarity": 0.275
+  },
+  {
+   "name": "Rani Mukerji",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Trisha Krishnan",
+   "lookalike_similarity": 0.36
+  },
+  {
+   "name": "Ranveer Allahbadia",
+   "category": "Indian film & entertainment",
+   "photos": 28,
+   "lookalike": "Jr NTR",
+   "lookalike_similarity": 0.284
+  },
+  {
+   "name": "Ranveer Singh",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Shahid Kapoor",
+   "lookalike_similarity": 0.389
+  },
+  {
+   "name": "Rashmika Mandanna",
+   "category": "Indian film & entertainment",
+   "photos": 39,
+   "lookalike": "Pooja Hegde",
+   "lookalike_similarity": 0.384
+  },
+  {
+   "name": "Ratan Tata",
+   "category": "Indian public life",
+   "photos": 33,
+   "lookalike": "A. P. J. Abdul Kalam",
+   "lookalike_similarity": 0.28
+  },
+  {
+   "name": "Ravichandran Ashwin",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Vijay Sethupathi",
+   "lookalike_similarity": 0.358
+  },
+  {
+   "name": "Ravindra Jadeja",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Jasprit Bumrah",
+   "lookalike_similarity": 0.404
+  },
+  {
+   "name": "Reese Witherspoon",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Rachel McAdams",
+   "lookalike_similarity": 0.214
+  },
+  {
+   "name": "Reg\u00e9-Jean Page",
+   "category": "Hollywood & world cinema",
+   "photos": 40,
+   "lookalike": "Rishabh Pant",
+   "lookalike_similarity": 0.245
+  },
+  {
+   "name": "Rishabh Pant",
+   "category": "Indian sport",
+   "photos": 27,
+   "lookalike": "Shreyas Iyer",
+   "lookalike_similarity": 0.369
+  },
+  {
+   "name": "Ritesh Agarwal",
+   "category": "Indian public life",
+   "photos": 28,
+   "lookalike": "Dulquer Salmaan",
+   "lookalike_similarity": 0.313
+  },
+  {
+   "name": "Riz Ahmed",
+   "category": "Hollywood & world cinema",
+   "photos": 39,
+   "lookalike": "Fahadh Faasil",
+   "lookalike_similarity": 0.248
+  },
+  {
+   "name": "Robert De Niro",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Sylvester Stallone",
+   "lookalike_similarity": 0.245
+  },
+  {
+   "name": "Robert Pattinson",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Daniel Radcliffe",
+   "lookalike_similarity": 0.338
+  },
+  {
+   "name": "Rohit Shetty",
+   "category": "Indian film & entertainment",
+   "photos": 17,
+   "lookalike": "Prabhas",
+   "lookalike_similarity": 0.339
+  },
+  {
+   "name": "Rosamund Pike",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Helen Mirren",
+   "lookalike_similarity": 0.213
+  },
+  {
+   "name": "Rupert Grint",
+   "category": "Hollywood & world cinema",
+   "photos": 31,
+   "lookalike": "Reese Witherspoon",
+   "lookalike_similarity": 0.204
+  },
+  {
+   "name": "Ruskin Bond",
+   "category": "Indian public life",
+   "photos": 26,
+   "lookalike": "Maggie Smith",
+   "lookalike_similarity": 0.185
+  },
+  {
+   "name": "Ryan Gosling",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Steve Carell",
+   "lookalike_similarity": 0.271
+  },
+  {
+   "name": "Ryan Reynolds",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Ryan Gosling",
+   "lookalike_similarity": 0.221
+  },
+  {
+   "name": "S. Jaishankar",
+   "category": "Indian public life",
+   "photos": 33,
+   "lookalike": "Honey Singh",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Sachin Tendulkar",
+   "category": "Indian sport",
+   "photos": 23,
+   "lookalike": "Byju Raveendran",
+   "lookalike_similarity": 0.309
+  },
+  {
+   "name": "Sai Pallavi",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Mithali Raj",
+   "lookalike_similarity": 0.404
+  },
+  {
+   "name": "Saif Ali Khan",
+   "category": "Indian film & entertainment",
+   "photos": 24,
+   "lookalike": "Sara Ali Khan",
+   "lookalike_similarity": 0.246
+  },
+  {
+   "name": "Saina Nehwal",
+   "category": "Indian sport",
+   "photos": 18,
+   "lookalike": "Emma Watson",
+   "lookalike_similarity": 0.261
+  },
+  {
+   "name": "Salman Khan",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Nawazuddin Siddiqui",
+   "lookalike_similarity": 0.285
+  },
+  {
+   "name": "Samuel L. Jackson",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Amit Shah",
+   "lookalike_similarity": 0.258
+  },
+  {
+   "name": "Sandra Bullock",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Winona Ryder",
+   "lookalike_similarity": 0.303
+  },
+  {
+   "name": "Sania Mirza",
+   "category": "Indian sport",
+   "photos": 25,
+   "lookalike": "Vidya Balan",
+   "lookalike_similarity": 0.276
+  },
+  {
+   "name": "Sanjay Dutt",
+   "category": "Indian film & entertainment",
+   "photos": 29,
+   "lookalike": "Kamal Haasan",
+   "lookalike_similarity": 0.325
+  },
+  {
+   "name": "Sanjay Leela Bhansali",
+   "category": "Indian film & entertainment",
+   "photos": 24,
+   "lookalike": "Shah Rukh Khan",
+   "lookalike_similarity": 0.317
+  },
+  {
+   "name": "Saoirse Ronan",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Emily Blunt",
+   "lookalike_similarity": 0.23
+  },
+  {
+   "name": "Sara Ali Khan",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Nora Fatehi",
+   "lookalike_similarity": 0.281
+  },
+  {
+   "name": "Sean Connery",
+   "category": "Hollywood & world cinema",
+   "photos": 20,
+   "lookalike": "Carey Mulligan",
+   "lookalike_similarity": 0.216
+  },
+  {
+   "name": "Seth Rogen",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Eddie Redmayne",
+   "lookalike_similarity": 0.204
+  },
+  {
+   "name": "Shah Rukh Khan",
+   "category": "Indian film & entertainment",
+   "photos": 39,
+   "lookalike": "Manoj Bajpayee",
+   "lookalike_similarity": 0.318
+  },
+  {
+   "name": "Shahid Kapoor",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Ranveer Singh",
+   "lookalike_similarity": 0.389
+  },
+  {
+   "name": "Shikhar Dhawan",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Allu Arjun",
+   "lookalike_similarity": 0.264
+  },
+  {
+   "name": "Shraddha Kapoor",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Vidya Balan",
+   "lookalike_similarity": 0.389
+  },
+  {
+   "name": "Shreya Ghoshal",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Trisha Krishnan",
+   "lookalike_similarity": 0.347
+  },
+  {
+   "name": "Shreyas Iyer",
+   "category": "Indian sport",
+   "photos": 20,
+   "lookalike": "Rishabh Pant",
+   "lookalike_similarity": 0.369
+  },
+  {
+   "name": "Sidharth Malhotra",
+   "category": "Indian film & entertainment",
+   "photos": 21,
+   "lookalike": "Shahid Kapoor",
+   "lookalike_similarity": 0.304
+  },
+  {
+   "name": "Smriti Mandhana",
+   "category": "Indian sport",
+   "photos": 18,
+   "lookalike": "Mithali Raj",
+   "lookalike_similarity": 0.333
+  },
+  {
+   "name": "Sof\u00eda Vergara",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Gwyneth Paltrow",
+   "lookalike_similarity": 0.269
+  },
+  {
+   "name": "Sonam Kapoor",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Pooja Hegde",
+   "lookalike_similarity": 0.346
+  },
+  {
+   "name": "Sonia Gandhi",
+   "category": "Indian public life",
+   "photos": 27,
+   "lookalike": "Hugh Grant",
+   "lookalike_similarity": 0.216
+  },
+  {
+   "name": "Sonu Nigam",
+   "category": "Indian film & entertainment",
+   "photos": 36,
+   "lookalike": "Ranveer Singh",
+   "lookalike_similarity": 0.336
+  },
+  {
+   "name": "Sophie Turner",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Dakota Fanning",
+   "lookalike_similarity": 0.318
+  },
+  {
+   "name": "Stephen Chow",
+   "category": "Hollywood & world cinema",
+   "photos": 21,
+   "lookalike": "Tony Leung Chiu-wai",
+   "lookalike_similarity": 0.279
+  },
+  {
+   "name": "Sterling K. Brown",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Shah Rukh Khan",
+   "lookalike_similarity": 0.287
+  },
+  {
+   "name": "Steve Carell",
+   "category": "Hollywood & world cinema",
+   "photos": 27,
+   "lookalike": "Brad Pitt",
+   "lookalike_similarity": 0.315
+  },
+  {
+   "name": "Steven Yeun",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Hiroyuki Sanada",
+   "lookalike_similarity": 0.305
+  },
+  {
+   "name": "Sudha Murty",
+   "category": "Indian public life",
+   "photos": 25,
+   "lookalike": "A. P. J. Abdul Kalam",
+   "lookalike_similarity": 0.346
+  },
+  {
+   "name": "Sunil Chhetri",
+   "category": "Indian sport",
+   "photos": 25,
+   "lookalike": "Tony Leung Chiu-wai",
+   "lookalike_similarity": 0.249
+  },
+  {
+   "name": "Sunil Gavaskar",
+   "category": "Indian sport",
+   "photos": 20,
+   "lookalike": "Dharmendra",
+   "lookalike_similarity": 0.321
+  },
+  {
+   "name": "Sunil Shetty",
+   "category": "Indian film & entertainment",
+   "photos": 34,
+   "lookalike": "Dhanush",
+   "lookalike_similarity": 0.329
+  },
+  {
+   "name": "Sunny Deol",
+   "category": "Indian film & entertainment",
+   "photos": 25,
+   "lookalike": "Dharmendra",
+   "lookalike_similarity": 0.442
+  },
+  {
+   "name": "Suryakumar Yadav",
+   "category": "Indian sport",
+   "photos": 24,
+   "lookalike": "Ravichandran Ashwin",
+   "lookalike_similarity": 0.268
+  },
+  {
+   "name": "Sushmita Sen",
+   "category": "Indian film & entertainment",
+   "photos": 34,
+   "lookalike": "Priyanka Chopra",
+   "lookalike_similarity": 0.304
+  },
+  {
+   "name": "Sylvester Stallone",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Robert De Niro",
+   "lookalike_similarity": 0.245
+  },
+  {
+   "name": "Taapsee Pannu",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Vidya Balan",
+   "lookalike_similarity": 0.308
+  },
+  {
+   "name": "Tabu",
+   "category": "Indian film & entertainment",
+   "photos": 21,
+   "lookalike": "Smriti Mandhana",
+   "lookalike_similarity": 0.295
+  },
+  {
+   "name": "Tiger Shroff",
+   "category": "Indian film & entertainment",
+   "photos": 34,
+   "lookalike": "Jackie Shroff",
+   "lookalike_similarity": 0.41
+  },
+  {
+   "name": "Tom Cruise",
+   "category": "Hollywood & world cinema",
+   "photos": 25,
+   "lookalike": "Jason Bateman",
+   "lookalike_similarity": 0.341
+  },
+  {
+   "name": "Tom Hanks",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Arnold Schwarzenegger",
+   "lookalike_similarity": 0.306
+  },
+  {
+   "name": "Tom Hiddleston",
+   "category": "Hollywood & world cinema",
+   "photos": 38,
+   "lookalike": "Liam Neeson",
+   "lookalike_similarity": 0.227
+  },
+  {
+   "name": "Tom Holland",
+   "category": "Hollywood & world cinema",
+   "photos": 34,
+   "lookalike": "Jason Bateman",
+   "lookalike_similarity": 0.193
+  },
+  {
+   "name": "Tony Leung Chiu-wai",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Stephen Chow",
+   "lookalike_similarity": 0.279
+  },
+  {
+   "name": "Trisha Krishnan",
+   "category": "Indian film & entertainment",
+   "photos": 39,
+   "lookalike": "Rani Mukerji",
+   "lookalike_similarity": 0.36
+  },
+  {
+   "name": "Uma Thurman",
+   "category": "Hollywood & world cinema",
+   "photos": 29,
+   "lookalike": "Jessica Chastain",
+   "lookalike_similarity": 0.267
+  },
+  {
+   "name": "Varun Dhawan",
+   "category": "Indian film & entertainment",
+   "photos": 37,
+   "lookalike": "Mahesh Babu",
+   "lookalike_similarity": 0.351
+  },
+  {
+   "name": "Vicky Kaushal",
+   "category": "Indian film & entertainment",
+   "photos": 27,
+   "lookalike": "Jr NTR",
+   "lookalike_similarity": 0.295
+  },
+  {
+   "name": "Vidya Balan",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Shraddha Kapoor",
+   "lookalike_similarity": 0.389
+  },
+  {
+   "name": "Vijay",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Bhuvan Bam",
+   "lookalike_similarity": 0.39
+  },
+  {
+   "name": "Vijay Sethupathi",
+   "category": "Indian film & entertainment",
+   "photos": 35,
+   "lookalike": "Dhanush",
+   "lookalike_similarity": 0.502
+  },
+  {
+   "name": "Vijay Shekhar Sharma",
+   "category": "Indian public life",
+   "photos": 25,
+   "lookalike": "Mohanlal",
+   "lookalike_similarity": 0.286
+  },
+  {
+   "name": "Vin Diesel",
+   "category": "Hollywood & world cinema",
+   "photos": 28,
+   "lookalike": "Dwayne Johnson",
+   "lookalike_similarity": 0.254
+  },
+  {
+   "name": "Vinesh Phogat",
+   "category": "Indian sport",
+   "photos": 23,
+   "lookalike": "Disha Patani",
+   "lookalike_similarity": 0.314
+  },
+  {
+   "name": "Viola Davis",
+   "category": "Hollywood & world cinema",
+   "photos": 37,
+   "lookalike": "Maggie Smith",
+   "lookalike_similarity": 0.214
+  },
+  {
+   "name": "Virat Kohli",
+   "category": "Indian sport",
+   "photos": 35,
+   "lookalike": "Ravindra Jadeja",
+   "lookalike_similarity": 0.315
+  },
+  {
+   "name": "Virender Sehwag",
+   "category": "Indian sport",
+   "photos": 18,
+   "lookalike": "Leander Paes",
+   "lookalike_similarity": 0.278
+  },
+  {
+   "name": "Will Ferrell",
+   "category": "Hollywood & world cinema",
+   "photos": 26,
+   "lookalike": "Akshay Kumar",
+   "lookalike_similarity": 0.203
+  },
+  {
+   "name": "Will Smith",
+   "category": "Hollywood & world cinema",
+   "photos": 30,
+   "lookalike": "Jamie Foxx",
+   "lookalike_similarity": 0.205
+  },
+  {
+   "name": "Winona Ryder",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Sandra Bullock",
+   "lookalike_similarity": 0.303
+  },
+  {
+   "name": "Yash",
+   "category": "Indian film & entertainment",
+   "photos": 33,
+   "lookalike": "Ram Charan",
+   "lookalike_similarity": 0.412
+  },
+  {
+   "name": "Yashasvi Jaiswal",
+   "category": "Indian sport",
+   "photos": 21,
+   "lookalike": "Rohit Shetty",
+   "lookalike_similarity": 0.278
+  },
+  {
+   "name": "Yogi Adityanath",
+   "category": "Indian public life",
+   "photos": 24,
+   "lookalike": "Narayana Murthy",
+   "lookalike_similarity": 0.225
+  },
+  {
+   "name": "Yuvraj Singh",
+   "category": "Indian sport",
+   "photos": 23,
+   "lookalike": "Allu Arjun",
+   "lookalike_similarity": 0.339
+  },
+  {
+   "name": "Zac Efron",
+   "category": "Hollywood & world cinema",
+   "photos": 24,
+   "lookalike": "Chris Hemsworth",
+   "lookalike_similarity": 0.305
+  },
+  {
+   "name": "Zaheer Khan",
+   "category": "Indian sport",
+   "photos": 23,
+   "lookalike": "Mohammed Shami",
+   "lookalike_similarity": 0.379
+  },
+  {
+   "name": "Zakir Hussain",
+   "category": "Indian film & entertainment",
+   "photos": 18,
+   "lookalike": "Dharmendra",
+   "lookalike_similarity": 0.258
+  },
+  {
+   "name": "Zendaya",
+   "category": "Hollywood & world cinema",
+   "photos": 35,
+   "lookalike": "Florence Pugh",
+   "lookalike_similarity": 0.292
+  },
+  {
+   "name": "Zoe Salda\u00f1a",
+   "category": "Hollywood & world cinema",
+   "photos": 33,
+   "lookalike": "Natalie Portman",
+   "lookalike_similarity": 0.212
+  }
+ ]
+}

@@ -12,6 +12,21 @@ celebrity onto a stranger.
 
 ![The FameFinder demo page](docs/demo-page.png)
 
+**What you can do on the page**
+
+- **Identify:** drop, paste or upload a photo and watch the three steps: the aligned face, its 512-number embedding
+  as a heatmap, and the search with a match-confidence bar.
+- **Webcam:** snap a frame from your camera and identify it (frames stay in the browser until you press Snap).
+- **Compare two faces:** works for anyone, not just the gallery. The "same person" cut-off (0.25 cosine similarity)
+  was calibrated on photo pairs of people held out from the fit: it accepts 97.8% of same-person pairs and wrongly
+  accepts 0.1% of different-person pairs.
+- **Try a celebrity:** one-tap sample photos, three people in the gallery and four who aren't.
+- **Browse the 338:** search and filter everyone in the gallery, with each person's closest lookalike.
+
+| Compare two faces | Browse the gallery |
+|---|---|
+| ![Two photos of the same person scored 0.67](docs/compare.png) | ![The searchable gallery of 338 people](docs/browse.png) |
+
 ## Results
 
 Measured on data the model never saw: photos held out from each gallery person, and **75 whole celebrities held out
@@ -94,7 +109,8 @@ served never decided which of its own training labels to trust.
 1. **Pick the people** (`scripts/celebrities.txt`): a list of well-known adults from film, sport, music, politics,
    business and online media.
 2. **Download** (`scripts/download_images.py`): about 40 photos per person from image search, run on my own machine.
-   Photos stay local and are never committed or served; only embeddings ship.
+   The downloaded photos stay local and are never committed; only embeddings ship (the demo's seven sample photos
+   come from the repo's own `images/` test set).
 3. **Clean automatically** (`scripts/build_gallery.py`), 14,215 photos in and 12,400 out:
    - YuNet keeps photos with one clear face, dropping 356 group photos, 91 with no face and 63 with a tiny face;
    - exact and near-duplicate photos removed (1,124, the same image re-posted or resized);
@@ -131,7 +147,10 @@ curl -F file=@photo.jpg "https://famefinder.onrender.com/api/predict?details=1"
 |---|---|
 | `POST /api/predict` | `in_gallery`, `name`, `message`, the 5 most similar people with their `similarity` score, `confidence`, `confidence_needed`, `margin` |
 | `POST /api/predict?details=1` | also the 512-value `embedding`, the aligned `face_jpeg_base64` and `timings_ms` (detect, embed, search) |
-| `GET /api/people` | the names in the gallery |
+| `POST /api/predict?sample=<id>` | the same, for one of the bundled sample photos |
+| `POST /api/compare` (fields `a`, `b`) | `similarity`, `verdict` (`same`, `unsure`, `different`), both aligned faces and who each looks like |
+| `GET /api/samples` | the bundled sample photos |
+| `GET /api/people` | everyone in the gallery: category, reference photos, closest lookalike |
 | `GET /health` | status, gallery size, decision rule and metrics |
 
 Errors: `400` (missing or unreadable image), `413` (over 8 MB), `422` (no face found).
@@ -171,8 +190,9 @@ python scripts/build_gallery.py            # clean, split, fit rule, evaluate ->
 
 ```
 famefinder/      detection and alignment (YuNet), ArcFace/FaceNet ONNX embedders, gallery search and decision rule
-server/          Flask app: demo page, JSON API, health check
-scripts/         celebrity list, photo downloader, ArcFace download, gallery build and evaluation
+server/          Flask app: demo page, JSON API, health check, sample photos
+scripts/         celebrity list, photo downloader, ArcFace download, gallery build and evaluation,
+                 make_ui_data.py (people.json, compare.json)
 artifacts/       face_detection_yunet_2023mar.onnx, facenet.onnx (cleaning), gallery.npz, gallery_metrics.json
 model/           original exploration notebook (HOG+LBP baseline -> FaceNet + SVM) and a CLI predictor
 tests/           pytest API tests with a small fixture gallery (tests/make_fixture.py rebuilds it)
@@ -182,4 +202,4 @@ docs/            README screenshots
 ## Author
 
 Built by **Sahil Tushir** ([GitHub](https://github.com/sahilgittushir)). The gallery stores face embeddings of public
-figures computed from web photos, for a non-commercial demo; no photos are stored or served.
+figures computed from web photos, for a non-commercial demo. Uploaded photos are processed in memory and never stored.

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "virat_kohli",
+  "name": "Virat Kohli",
+  "in_gallery": true
+ },
+ {
+  "id": "ms_dhoni",
+  "name": "MS Dhoni",
+  "in_gallery": true
+ },
+ {
+  "id": "tom_cruise",
+  "name": "Tom Cruise",
+  "in_gallery": true
+ },
+ {
+  "id": "barack_obama",
+  "name": "Barack Obama",
+  "in_gallery": false
+ },
+ {
+  "id": "roger_federer",
+  "name": "Roger Federer",
+  "in_gallery": false
+ },
+ {
+  "id": "elon_musk",
+  "name": "Elon Musk",
+  "in_gallery": false
+ },
+ {
+  "id": "lionel_messi",
+  "name": "Lionel Messi",
+  "in_gallery": false
+ }
+]
