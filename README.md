@@ -37,6 +37,7 @@ photo ─▶ Haar-cascade face detection + 30% margin crop (128×128)
 | Serving | |
 |---|---|
 | Inference (FaceNet + SVM), 1 CPU core | ~28 ms per image |
+| Face detection | cascade runs on a copy scaled to ≤480 px, 3.5–5× faster than full resolution with the same predictions |
 | Process memory (RSS) under load | ~380 MB, down from ~450 MB with ONNX Runtime memory tuning |
 | Runtime dependencies | onnxruntime, scikit-learn, OpenCV, Flask (no PyTorch) |
 
