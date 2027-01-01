@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FameFinder — celebrity face recognition</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 680px;
+           margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; line-height: 1.5; }
+    h1 { margin-bottom: .2rem; }
+    .muted { color: #666; font-size: .92rem; }
+    form { margin: 1.5rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
+    button { margin-top: .6rem; padding: .45rem 1rem; }
+    .result { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .result img { width: 128px; height: 128px; border-radius: 6px; }
+    table { border-collapse: collapse; }
+    td { padding: .2rem .8rem .2rem 0; }
+    .bar { background: #1a5fb4; height: 8px; border-radius: 4px; }
+    .warn { background: #fff4e5; padding: .6rem .8rem; border-radius: 6px; }
+    .error { background: #fdecea; padding: .6rem .8rem; border-radius: 6px; }
+    code { background: #f3f3f3; padding: 0 .25rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>FameFinder</h1>
+  <p class="muted">Upload a photo. The face is detected with an OpenCV Haar cascade, embedded with a pretrained
+    FaceNet (InceptionResnetV1, VGGFace2, run with ONNX Runtime) and classified by an RBF SVM trained on {{ metrics.n_images }} scraped
+    face crops of {{ metrics.n_classes }} people
+    ({{ '%.1f' % (metrics.cv5_accuracy_mean * 100) }}% 5-fold cross-validated accuracy).</p>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <br><button type="submit">Identify</button>
+  </form>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  {% if matches %}
+  <div class="result">
+    {% if face_b64 %}<img src="data:image/jpeg;base64,{{ face_b64 }}" alt="Detected face crop">{% endif %}
+    <div>
+      <table>
+        {% for m in matches %}
+        <tr>
+          <td>{% if loop.first %}<strong>{{ m.name }}</strong>{% else %}{{ m.name }}{% endif %}</td>
+          <td>{{ '%.1f' % (m.probability * 100) }}%</td>
+          <td style="width:160px"><div class="bar" style="width: {{ (m.probability * 100)|round(1) }}%"></div></td>
+        </tr>
+        {% endfor %}
+      </table>
+      <p class="muted">Inference: {{ '%.0f' % latency_ms }} ms on CPU</p>
+    </div>
+  </div>
+  {% if low_confidence %}
+  <p class="warn">Low confidence. The model only knows the {{ classes|length }} people below, so this face may be
+    someone else.</p>
+  {% endif %}
+  {% endif %}
+
+  <p class="muted">Known people: {{ classes|join(', ') }}.</p>
+  <p class="muted">JSON API: <code>curl -F file=@photo.jpg {{ request.url_root }}api/predict</code> ·
+    <a href="https://github.com/sahilgittushir/FameFinder">Source on GitHub</a></p>
+</body>
+</html>

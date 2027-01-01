@@ -1,43 +1,21 @@
-import joblib
-import torch
-import cv2
-import numpy as np
-from facenet_pytorch import InceptionResnetV1
+"""Command-line prediction: python model/predict_face.py path/to/photo.jpg"""
 import os
+import sys
 
-# Load model + label encoder
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-svm = joblib.load(os.path.join(BASE_DIR, "famefinder_model.pkl"))
-le = joblib.load(os.path.join(BASE_DIR, "label_encoder.pkl"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-# Load FaceNet model
-facenet = InceptionResnetV1(pretrained='vggface2').eval()
+import cv2
 
-def get_embedding(image_path):
-    print(f"📂 Reading image from: {image_path}")
-    img = cv2.imread(image_path)
-    if img is None:
-        raise ValueError(f"Image not found: {image_path}")
+from famefinder.model import FameFinder
+from famefinder.preprocessing import detect_and_crop
 
-    try:
-        rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-        resized = cv2.resize(rgb, (160, 160))
-        tensor = torch.from_numpy(resized / 255.).float().permute(2, 0, 1).unsqueeze(0)
-        embedding = facenet(tensor).detach().numpy().flatten()
-        return embedding
-    except Exception as e:
-        raise RuntimeError(f"Failed to process image: {e}")
-
-def predict(image_path, top_k=3):
-    embedding = get_embedding(image_path)
-    probs = svm.predict_proba([embedding])[0]
-    top_indices = probs.argsort()[-top_k:][::-1]
-    results = [(le.inverse_transform([i])[0], round(probs[i]*100, 2)) for i in top_indices]
-    return results
-
-# For command line testing (optional)
 if __name__ == "__main__":
-    test_path = "../test_images/virat K.jpeg"
-    results = predict(test_path)
-    for name, score in results:
-        print(f"🔍 {name}: {score}% confidence")
+    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "test_images", "virat K.jpeg")
+    img = cv2.imread(path)
+    if img is None:
+        sys.exit(f"Could not read image: {path}")
+    face = detect_and_crop(img)
+    if face is None:
+        sys.exit("No face found in the image.")
+    for m in FameFinder().predict(face):
+        print(f"{m.name}: {m.probability:.1%}")

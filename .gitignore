@@ -1,6 +1,8 @@
-node_modules/
 __pycache__/
 *.pyc
 .env
 *.pkl
 temp.jpg
+.pytest_cache/
+artifacts/facenet_int8.onnx
+dist/

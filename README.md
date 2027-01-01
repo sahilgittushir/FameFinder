@@ -1,117 +1,91 @@
 # FameFinder
 
-FameFinder is a state-of-the-art facial recognition project that classifies celebrities or famous personalities from an uploaded image using deep learning techniques. It combines a robust backend model with an elegant frontend for an intuitive user experience.
+Celebrity face recognition served as a REST API. Upload a photo and FameFinder returns the 3 most likely matches
+out of 10 known people, with calibrated probabilities.
 
----
+**Live demo:** https://famefinder.onrender.com (free instance: the first request after 15 idle minutes takes
+about a minute to wake up)
 
-## 🚀 Features
+![FameFinder UI](UI_Image/UI_FF.png)
 
-- 🎯 **Celebrity Prediction**: Upload an image and get real-time predictions of which celebrity it most closely resembles.
-- 📷 **Face Detection & Alignment**: Uses facial landmark detection and alignment for consistent and accurate results.
-- 🧩 **Modular Architecture**: Neatly separated backend model, frontend UI, and server logic for maximum clarity and scalability.
-- 🌈 **Beautiful UI**: Sleek and responsive React-based frontend for seamless user experience.
-- 📊 **Confidence Scores**: Displays top predicted matches with confidence percentages.
-
----
-
-## 🖼️ Project Snapshot
-
-![FameFinder UI 1](UI_Image/UI_FF.png)
-
-![FameFinder UI 2](UI_Image/UI_FFR.png)
-
-
----
-
-## 🛠️ Tech Stack
-
-| Component      | Technology       |
-|----------------|------------------|
-| Frontend       | React.js + Tailwind CSS |
-| Backend        | Flask (Python)   |
-| Model          | FaceNet / Dlib embeddings |
-| Image Handling | OpenCV, PIL      |
-| Data Format    | Aligned JPEG images of celebrities |
-
----
-
-## 📁 Directory Structure
+## How it works
 
 ```
-FameFinder/
-├── images_aligned/         # Aligned training images
-├── model/                  # Model training and prediction scripts
-│   ├── famefinder_pipeline.ipynb
-│   └── predict_face.py
-├── server/                 # Flask backend API
-│   └── app.py
-├── test_images/            # Test images for predictions
-├── ui/                     # React-based frontend application
-├── UI_image/               # UI snapshot for README
-│   └── UI_FF.png
-├── face_align_and_crop.py  # Preprocessing script
-├── data_collection.py      # Script for gathering image data
-└── README.md
+photo ─▶ Haar-cascade face detection + 30% margin crop (128×128)
+      ─▶ FaceNet InceptionResnetV1 (VGGFace2 weights) ─▶ 512-D embedding      [ONNX Runtime]
+      ─▶ RBF SVM with Platt scaling ─▶ top-3 names + probabilities            [scikit-learn]
 ```
 
----
+1. **Data** (`data_collection.py`): about 100 images per person scraped with `icrawler`.
+2. **Detection and cropping** (`face_align_and_crop.py`): an OpenCV Haar cascade keeps images with exactly one face
+   and crops it with a 30% margin. This leaves 414 faces across 10 classes (`images_aligned/`).
+3. **Embedding**: a pretrained FaceNet maps each face to 512-D, with FaceNet's fixed standardization `(x − 127.5) / 128`.
+4. **Classifier** (`train.py`): an RBF SVM (`C=10, γ=0.01`), evaluated on a stratified hold-out split and with 5-fold CV.
+5. **Export** (`export_onnx.py`): FaceNet is exported from PyTorch to ONNX and verified against PyTorch on every training
+   image (cosine similarity 1.0000, 100% identical SVM predictions). int8 quantization was evaluated (4× smaller) and
+   rejected because it changed 1.7% of predictions.
+6. **Serving** (`server/app.py`): Flask + gunicorn with ONNX Runtime and no PyTorch at runtime. Training and serving share
+   one preprocessing module (`famefinder/preprocessing.py`), so they can't drift apart.
 
-## 📦 Setup Instructions
+## Results
 
-### 1. Clone the repository
+| Approach | Accuracy |
+|---|---|
+| HOG + LBP features → RBF SVM (baseline, notebook) | 47.0% hold-out |
+| FaceNet embeddings → RBF SVM | **91.6%** hold-out (83 images) · **89.9% ± 3.7%** 5-fold CV |
+
+| Serving | |
+|---|---|
+| Inference (FaceNet + SVM), 1 CPU core | ~28 ms per image |
+| Process memory (RSS) under load | ~380 MB, down from ~450 MB with ONNX Runtime memory tuning |
+| Runtime dependencies | onnxruntime, scikit-learn, OpenCV, Flask (no PyTorch) |
+
+**Limitations:** the model only knows 10 people and always picks among them, so the API flags low-confidence results
+(top probability under 40%). The Haar cascade works best on clear, front-facing photos.
+
+## API
+
+```
+GET  /health          status, classes, model metrics
+POST /api/predict     multipart field "file" → {"matches":[{"name","probability"}], "low_confidence", "inference_ms"}
+```
+
 ```bash
-git clone https://github.com/sahilgittushir/FameFinder.git
-cd FameFinder
+curl -F file=@photo.jpg https://famefinder.onrender.com/api/predict
 ```
 
-### 2. Setup Backend
+Errors: `400` (missing or unreadable file), `413` (over 8 MB), `422` (no face found).
+
+## Run locally
+
 ```bash
-cd server
-pip install -r requirements.txt
-python app.py
+pip install -r requirements.txt            # serving only
+python -m pytest tests/                    # API tests
+python server/app.py                       # http://localhost:7860
+docker build -t famefinder . && docker run -p 10000:10000 famefinder
+
+pip install -r requirements-train.txt      # to retrain / re-export
+python train.py && python export_onnx.py
 ```
 
-### 3. Setup Frontend
-```bash
-cd ../ui
-npm install
-npm start
+## Deployment
+
+- `Dockerfile`: slim Python 3.11 image, non-root user, gunicorn.
+- `render.yaml`: Render Blueprint (free Docker web service, health check on `/health`, auto-deploy from `main`).
+- `.github/workflows/ci.yml`: runs the tests and a Docker build on every push.
+
+## Layout
+
+```
+famefinder/       preprocessing (detect, crop, standardize) + ONNX/SVM model wrapper
+server/           Flask app (HTML upload page, JSON API, health check)
+train.py          embeddings → SVM, hold-out + 5-fold CV → artifacts/
+export_onnx.py    PyTorch → ONNX export + parity check
+artifacts/        facenet.onnx, famefinder_svm.joblib, metrics.json
+model/            exploration notebook (HOG+LBP baseline → FaceNet) + CLI predictor
+tests/            pytest API tests
 ```
 
-### 4. Open your browser
-Navigate to: [http://localhost:3000](http://localhost:3000)
+## Author
 
----
-
-![FameFinder UI 1](UI_Image/UI_FF1.png)
-
-![FameFinder UI 2](UI_Image/UI_FF2.png)
-
-## 📚 Future Improvements
-
-- ✅ Add support for mobile responsiveness
-- ✅ Deploy model on cloud (e.g. AWS/GCP)
-- ✅ Add login/signup functionality
-- ✅ Create RESTful API for multiple model options
-- ✅ Upload batch photos for group predictions
-
----
-
-## 💡 Inspiration
-
-This project is inspired by the intersection of computer vision and human curiosity. FameFinder demonstrates how modern AI can interpret human faces and associate them with public figures using embeddings and similarity scores.
-
----
-
-## 🤝 Contributions
-
-Feel free to fork this repo, raise issues or submit PRs. All contributions are welcome!
-
----
-
-## 🧑‍💻 Author
-
-**Sahil Tushir**  
-[GitHub](https://github.com/sahilgittushir)
-
----
+**Sahil Tushir**, [GitHub](https://github.com/sahilgittushir)

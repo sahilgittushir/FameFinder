@@ -1,0 +1,9 @@
+{
+  "n_images": 414,
+  "n_classes": 10,
+  "holdout_accuracy": 0.9157,
+  "holdout_test_size": 83,
+  "cv5_accuracy_mean": 0.8986,
+  "cv5_accuracy_std": 0.0369,
+  "sklearn_version": "1.5.2"
+}

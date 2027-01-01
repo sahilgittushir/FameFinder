@@ -1,0 +1,10 @@
+# Render Blueprint: one free Docker web service, redeployed on every push to main.
+services:
+  - type: web
+    name: famefinder
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
