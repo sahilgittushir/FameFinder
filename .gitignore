@@ -8,3 +8,4 @@ artifacts/facenet_int8.onnx
 dist/
 data/
 .venv/
+.DS_Store

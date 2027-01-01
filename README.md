@@ -1,75 +1,83 @@
 # FameFinder
 
-**Face recognition you can see inside.** Upload a photo and FameFinder finds the face, turns it into a
-512-dimensional FaceNet embedding, and asks a support vector machine which of 10 people it belongs to. The demo
-page draws each of those steps from the live model: the crop it took, the embedding it produced, and the
-probability it gave every person.
+**Open-set celebrity face recognition you can see inside.** Upload a photo and FameFinder finds the face, turns it
+into a 512-dimensional FaceNet embedding, and searches a gallery of **338 celebrities**. It names the person when the
+match is strong enough, and it says so honestly when the face isn't one it knows, instead of forcing the nearest
+celebrity onto a stranger.
 
 ### ▶ Live demo: **[famefinder.onrender.com](https://famefinder.onrender.com)**
 
-> Hosted on Render's free tier. If nobody has visited in the last 15 minutes, the first request takes about a
-> minute while the server wakes up. After that, predictions come back in well under a second.
+> Hosted on Render's free tier. If nobody has visited in the last 15 minutes, the first request takes about a minute
+> while the server wakes up.
 
 ![The FameFinder demo page](docs/demo-page.png)
 
-## What you see when you upload a photo
-
-The page walks through the same three steps the server runs, using the real values from the API response.
-
-![Embedding heatmap and class probabilities returned by the live model](docs/model-output.png)
-
-1. **Find the face.** An OpenCV Haar cascade locates the largest face, adds a 30% margin and crops it to 128 × 128,
-   exactly as the training images were prepared.
-2. **Turn it into 512 numbers.** A pretrained FaceNet (InceptionResnetV1 with VGGFace2 weights) maps the face to a
-   512-D embedding. The page shows it as a 32 × 16 heatmap, and you can hover any cell to read its value.
-3. **Name the closest person.** An RBF SVM scores all 10 people, and Platt scaling turns those scores into
-   probabilities. If the best score is under 40%, the page says the face is probably someone the model doesn't know.
-
-Each step shows how long it took on the server.
-
-## How it was built
-
-**Data.** About 100 images per person were scraped with `icrawler` (`data_collection.py`). The Haar cascade kept
-only images with exactly one face and cropped them (`face_align_and_crop.py`), which left 414 faces across 10 people.
-
-**From handcrafted features to deep embeddings.** The first model used HOG and LBP features with an SVM and
-reached 47% accuracy. Replacing those features with FaceNet embeddings, and keeping the same simple classifier,
-lifted accuracy to about 90% (the exploration is in `model/famefinder_pipeline.ipynb`).
-
-**Reproducible training.** `train.py` embeds every face, reports a stratified hold-out score and 5-fold
-cross-validation, then refits on all the data and saves the classifier with its metrics in `artifacts/`.
-
-**Serving without PyTorch.** `export_onnx.py` exports FaceNet to ONNX and checks it against PyTorch on every
-training image. The embeddings match (cosine similarity 1.0000) and the SVM makes identical predictions. I also
-tried int8 quantization, which made the model 4× smaller but changed 1.7% of predictions, so it didn't ship.
-The server runs on ONNX Runtime with memory-lean settings, which keeps it at about 380 MB and lets it fit
-Render's 512 MB free instance.
-
-**One preprocessing path.** Training and serving import the same module (`famefinder/preprocessing.py`) for
-detection, cropping and normalization, so what the model sees in production matches what it saw in training.
-Detection runs on a copy of the photo scaled down to at most 480 px. That's 3.5–5× faster than full resolution
-and gives the same predictions.
-
 ## Results
 
-| Approach | Accuracy |
-|---|---|
-| HOG + LBP features → RBF SVM (baseline) | 47.0% hold-out |
-| FaceNet embeddings → RBF SVM | **91.6%** hold-out on 83 faces, **89.9% ± 3.7%** 5-fold cross-validation |
+Measured on data the model never saw: photos held out from each gallery person, and **75 whole celebrities held out
+as strangers**.
 
-| Serving | |
+| | |
 |---|---|
-| FaceNet + SVM inference | about 28 ms per image on one CPU core; about 200 ms on Render's 0.1-CPU free instance |
-| Memory | about 380 MB RSS under load, down from about 450 MB before tuning ONNX Runtime |
-| Runtime dependencies | onnxruntime, scikit-learn, OpenCV, Flask, gunicorn (no PyTorch) |
+| Right person in first place (closed set, 2,044 held-out photos) | **99.6%** (top 5: 100%) |
+| Known people recognised at the threshold | **95.1%** |
+| Known people matched to the **wrong** person | **0.2%** |
+| Strangers correctly turned away ("not in our list") | **95.9%** (2,196 photos of 75 unseen people) |
 
-**Limitations.** The model knows only these 10 people and always picks one of them, which is why low-confidence
-results are flagged. The Haar cascade works best on clear, front-facing photos, and 414 training images is a
-small dataset.
+The similarity threshold (0.73) was tuned on one half of the held-out photos and strangers; the numbers above come
+from the other, untouched half.
+
+| A known face | A face that isn't in the gallery |
+|---|---|
+| ![Embedding heatmap and the top matches for a known face](docs/model-output.png) | ![The "not in our list" verdict for a stranger](docs/not-in-list.png) |
+
+## How it works
+
+```
+photo ─▶ YuNet face detection + 5 landmarks ─▶ rotate so the eyes are level, crop 160×160
+      ─▶ FaceNet InceptionResnetV1 (VGGFace2 weights) ─▶ 512-D embedding        [ONNX Runtime]
+      ─▶ cosine similarity against 10,204 reference faces ─▶ best score per person
+      ─▶ above 0.73: that person  ·  below: "not in our list"
+```
+
+**Why a gallery instead of a classifier.** The first version of this project trained an SVM on 10 people. A
+classifier has to be retrained whenever someone is added, and it always picks one of the people it knows. A gallery
+of embeddings needs no retraining (adding a person means adding their embeddings), and a threshold gives an honest
+"I don't know".
+
+**Why FaceNet.** Training a face-recognition network from scratch needs millions of images. FaceNet, pretrained on
+VGGFace2, already maps faces so that photos of the same person land close together; FameFinder reuses it (transfer
+learning) and spends its effort on data quality, search and calibration.
+
+## Building the gallery: download, clean, evaluate
+
+1. **Pick the people** (`scripts/celebrities.txt`): a list of well-known adults from film, sport, music, politics,
+   business and online media.
+2. **Download** (`scripts/download_images.py`): about 40 photos per person from image search, run on my own machine.
+   Photos stay local and are never committed or served; only embeddings ship.
+3. **Clean automatically** (`scripts/build_gallery.py`), 14,215 photos in and 12,400 out:
+   - YuNet keeps photos with one clear face, dropping 356 group photos, 91 with no face and 63 with a tiny face;
+   - exact and near-duplicate photos removed (1,124, the same image re-posted or resized);
+   - each person's dominant identity cluster is found from the embeddings, and photos of someone else are dropped (97);
+   - photos that sit closer to another person's centroid than their own are dropped, and lookalike pairs are reported.
+4. **Split honestly:** 75 people are held out entirely as strangers; for the other 338, about 20% of photos are held
+   out as probes.
+5. **Evaluate and pick the threshold:** closed-set top-1/top-5, then the threshold is tuned on one half of the probes
+   and strangers and reported on the other half (`artifacts/gallery_metrics.json`).
+6. **Export** `artifacts/gallery.npz`: names plus 10,204 float16 embeddings (about 10 MB), no photos.
+
+## Serving
+
+- **No PyTorch at runtime.** `export_onnx.py` exports FaceNet to ONNX and checks it against PyTorch (cosine
+  similarity 1.0000). int8 quantization was tried (4× smaller) and rejected because it changed predictions.
+- **Fits a free 512 MB instance.** ONNX Runtime runs with memory-lean settings. FaceNet takes about 28 ms per face on
+  one CPU core, and searching 10,204 references takes a few milliseconds.
+- **One preprocessing path.** The gallery build and the API import the same detection and alignment code
+  (`famefinder/preprocessing.py`), so production faces are prepared exactly like gallery faces.
+- Flask + gunicorn in a slim Docker image, running as a non-root user; GitHub Actions runs the tests and a Docker
+  build on every push.
 
 ## API
-
-The demo page uses the same public endpoint you can call yourself.
 
 ```bash
 curl -F file=@photo.jpg "https://famefinder.onrender.com/api/predict?details=1"
@@ -77,52 +85,51 @@ curl -F file=@photo.jpg "https://famefinder.onrender.com/api/predict?details=1"
 
 | Route | Returns |
 |---|---|
-| `GET /health` | status, known classes, model metrics |
-| `POST /api/predict` | `matches` (top 3 with probabilities), `low_confidence`, `inference_ms` |
-| `POST /api/predict?details=1` | also `probabilities` for all 10 people, the 512-value `embedding`, `face_jpeg_base64` and `timings_ms` for detect, embed and classify |
+| `POST /api/predict` | `in_gallery`, `name`, `message`, the 5 most similar people with cosine `similarity`, `threshold` |
+| `POST /api/predict?details=1` | also the 512-value `embedding`, the aligned `face_jpeg_base64` and `timings_ms` (detect, embed, search) |
+| `GET /api/people` | the names in the gallery |
+| `GET /health` | status, gallery size, threshold and metrics |
 
-Errors come back as `400` (missing or unreadable image), `413` (over 8 MB) or `422` (no face found).
+Errors: `400` (missing or unreadable image), `413` (over 8 MB), `422` (no face found).
+
+## Limitations
+
+- **Who's in it.** The gallery is 338 people, mostly Indian film, sport and public figures plus Hollywood; the
+  download was stopped partway through the full list.
+- **Easier photos than real uploads.** Probes come from the same kind of web photos as the gallery, and cleaning keeps
+  clear, single-face images. Real selfies (odd angles, low light) will be harder, and some known people will be turned
+  away.
+- **FaceNet has seen celebrities.** The VGGFace2 training set contains many public figures, which can make celebrity
+  faces easier than truly unseen people.
+- **The threshold is a trade-off.** A higher threshold means fewer false matches but more known people turned away.
+  `artifacts/gallery_metrics.json` has the full threshold curve.
 
 ## Run it locally
 
 ```bash
-pip install -r requirements.txt        # serving dependencies only
-python -m pytest tests/                # API tests
-python server/app.py                   # open http://localhost:7860
+pip install -r requirements.txt            # serving only
+python -m pytest tests/                    # API tests (small fixture gallery)
+python server/app.py                       # http://localhost:7860
 
-# or with Docker
-docker build -t famefinder . && docker run -p 10000:10000 famefinder
+# rebuild the gallery
+pip install -r scripts/requirements-data.txt
+python scripts/download_images.py          # photos -> data/raw/ (gitignored)
+python scripts/build_gallery.py            # clean, split, evaluate -> artifacts/gallery.npz
 ```
-
-To retrain or re-export the model:
-
-```bash
-pip install -r requirements-train.txt
-python train.py && python export_onnx.py
-```
-
-## Deployment
-
-The app ships as a slim Python 3.11 Docker image that runs gunicorn as a non-root user. `render.yaml` describes
-the free Render web service with a `/health` check, and GitHub Actions (`.github/workflows/ci.yml`) runs the tests
-and a Docker build on every push.
 
 ## Project layout
 
 ```
-famefinder/      preprocessing (detect, crop, normalize) and the ONNX + SVM model wrapper
+famefinder/      detection and alignment (YuNet), FaceNet ONNX embedder, gallery search
 server/          Flask app: demo page, JSON API, health check
-train.py         embeddings → SVM, hold-out and 5-fold CV, saves artifacts/
-export_onnx.py   PyTorch → ONNX export with a parity check
-artifacts/       facenet.onnx, famefinder_svm.joblib, metrics.json
-model/           exploration notebook (HOG + LBP baseline → FaceNet) and a CLI predictor
-tests/           pytest API tests
+scripts/         celebrity list, photo downloader, gallery build and evaluation
+artifacts/       facenet.onnx, face_detection_yunet_2023mar.onnx, gallery.npz, gallery_metrics.json
+model/           original exploration notebook (HOG+LBP baseline -> FaceNet + SVM) and a CLI predictor
+tests/           pytest API tests with a small fixture gallery
 docs/            README screenshots
 ```
 
 ## Author
 
-Built by **Sahil Tushir**. [GitHub](https://github.com/sahilgittushir)
-
-The training images are photos of public figures collected from the web and used only for this non-commercial
-demo.
+Built by **Sahil Tushir** ([GitHub](https://github.com/sahilgittushir)). The gallery stores face embeddings of public
+figures computed from web photos, for a non-commercial demo; no photos are stored or served.
